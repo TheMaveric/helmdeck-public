@@ -1,0 +1,23 @@
+﻿# Block all source code & project files from ever being committed
+*.js
+*.ts
+*.jsx
+*.tsx
+*.py
+*.java
+*.cs
+*.exe
+*.apk
+*.aab
+*.zip
+node_modules/
+src/
+routes/
+services/
+public/
+dist/
+build/
+.env
+.env.*
+config.json
+notes.md
