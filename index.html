@@ -523,6 +523,109 @@
             color: var(--text);
         }
 
+        .hero-showcase {
+            position: relative;
+            max-width: 1020px;
+            margin: 44px auto 0;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 20px;
+            padding: 0 4px;
+        }
+
+        .desktop-frame {
+            flex: 1 1 78%;
+            min-width: 0;
+            background: #0e131e;
+            border: 1px solid var(--border-strong);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow:
+                0 28px 60px rgba(0, 0, 0, 0.55),
+                0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+        }
+
+        .desktop-frame-bar {
+            height: 30px;
+            background: #141b29;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0 12px;
+        }
+
+        .frame-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #334566;
+        }
+
+        .frame-dot.red { background: #ef4444; opacity: 0.85; }
+        .frame-dot.amber { background: #f59e0b; opacity: 0.85; }
+        .frame-dot.green { background: #22c55e; opacity: 0.85; }
+
+        .frame-url {
+            margin-left: 10px;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .desktop-frame img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .phone-frame {
+            flex: 0 0 21%;
+            max-width: 215px;
+            min-width: 155px;
+            background: #090d14;
+            border: 3px solid #2b3852;
+            border-radius: 26px;
+            padding: 8px 6px;
+            box-shadow:
+                0 24px 50px rgba(0, 0, 0, 0.65),
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+        }
+
+        .phone-notch {
+            width: 44px;
+            height: 5px;
+            border-radius: 999px;
+            background: #222d42;
+            margin: 0 auto 7px;
+        }
+
+        .phone-frame img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 18px;
+        }
+
+        @media (max-width: 780px) {
+            .hero-showcase {
+                flex-direction: column;
+                align-items: center;
+                gap: 24px;
+            }
+            .desktop-frame {
+                width: 100%;
+            }
+            .phone-frame {
+                width: 220px;
+                max-width: 72vw;
+            }
+        }
+
         @media (max-width: 680px) {
             .container {
                 padding: 0 16px;
@@ -637,186 +740,24 @@
                     <span><span class="check" aria-hidden="true">✓</span> 3-day refund policy</span>
                 </div>
 
-                <div class="mockup-wrap">
-                    <div class="mockup-inner">
-                        <svg class="mockup-svg" viewBox="0 0 880 430" role="img"
-                            aria-labelledby="mockup-title mockup-desc" xmlns="http://www.w3.org/2000/svg">
-                            <title id="mockup-title">HelmDeck Local Dashboard Preview</title>
-                            <desc id="mockup-desc">Stylized preview of the HelmDeck local web dashboard running on localhost showing live PC telemetry charts, audio output toggle, quick launch app tiles, LG webOS smart TV controls, and QR code LAN pairing.</desc>
-                            <defs>
-                                <linearGradient id="cpuArea" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
-                                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
-                                </linearGradient>
-                                <linearGradient id="gpuArea" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#34d399" stop-opacity="0.26" />
-                                    <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
-                                </linearGradient>
-                            </defs>
-
-                            <!-- Window Background -->
-                            <rect width="880" height="430" fill="#0d131f" />
-
-                            <!-- Top Browser/App Chrome -->
-                            <rect width="880" height="44" fill="#121a2a" />
-                            <line x1="0" y1="44" x2="880" y2="44" stroke="#243047" stroke-width="1" />
-                            <circle cx="24" cy="22" r="5.5" fill="#ef4444" opacity="0.85" />
-                            <circle cx="42" cy="22" r="5.5" fill="#f59e0b" opacity="0.85" />
-                            <circle cx="60" cy="22" r="5.5" fill="#22c55e" opacity="0.85" />
-
-                            <!-- URL Bar -->
-                            <rect x="235" y="10" width="410" height="24" rx="6" fill="#0b0f17" stroke="#243047" stroke-width="1" />
-                            <circle cx="251" cy="22" r="3.5" fill="#34d399" />
-                            <text x="263" y="26" fill="#9fb0c8" font-family="ui-monospace, Consolas, monospace" font-size="11">http://localhost:8765  &mdash;  HelmDeck Local Host</text>
-
-                            <!-- LAN Badge -->
-                            <rect x="748" y="11" width="110" height="22" rx="11" fill="#0f2922" stroke="#34d399" stroke-opacity="0.45" />
-                            <circle cx="762" cy="22" r="3.5" fill="#34d399" />
-                            <text x="772" y="25.5" fill="#34d399" font-family="-apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="600">LAN Paired</text>
-
-                            <!-- Left Sidebar Strip -->
-                            <rect x="20" y="62" width="152" height="348" rx="12" fill="#121826" stroke="#243047" />
-                            <text x="38" y="92" fill="#e8eff9" font-family="-apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">HelmDeck</text>
-                            <text x="108" y="92" fill="#38bdf8" font-family="ui-monospace, Consolas, monospace" font-size="10">v1.0</text>
-                            <rect x="30" y="110" width="132" height="32" rx="7" fill="#18273e" stroke="#38bdf8" stroke-opacity="0.45" />
-                            <text x="44" y="130" fill="#e8eff9" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="600">Dashboard</text>
-                            <text x="44" y="164" fill="#9fb0c8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5">Audio Switcher</text>
-                            <text x="44" y="196" fill="#9fb0c8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5">Smart TV</text>
-                            <text x="44" y="228" fill="#9fb0c8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5">Launch Tiles</text>
-                            <text x="44" y="260" fill="#9fb0c8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5">Quick Notes</text>
-                            <text x="44" y="292" fill="#9fb0c8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5">LAN Pairing</text>
-                            <line x1="34" y1="346" x2="158" y2="346" stroke="#243047" />
-                            <text x="38" y="369" fill="#9fb0c8" font-family="ui-monospace, Consolas, monospace" font-size="9.5">Host: 192.168.1.42</text>
-                            <text x="38" y="387" fill="#34d399" font-family="ui-monospace, Consolas, monospace" font-size="9.5">● Local only (no cloud)</text>
-
-                            <!-- Telemetry Main Card -->
-                            <rect x="190" y="62" width="380" height="202" rx="12" fill="#121826" stroke="#243047" />
-                            <text x="210" y="88" fill="#e8eff9" font-family="-apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="600">Live System Telemetry</text>
-                            <text x="488" y="88" fill="#9fb0c8" font-family="ui-monospace, Consolas, monospace" font-size="10">HWiNFO Sync</text>
-
-                            <!-- CPU Mini Stat -->
-                            <rect x="210" y="102" width="164" height="72" rx="8" fill="#0e1420" stroke="#243047" />
-                            <text x="222" y="121" fill="#9fb0c8" font-family="-apple-system, Segoe UI, sans-serif" font-size="10.5">CPU Load</text>
-                            <text x="222" y="143" fill="#38bdf8" font-family="-apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">28%</text>
-                            <text x="272" y="142" fill="#9fb0c8" font-family="ui-monospace, Consolas, monospace" font-size="10">51°C</text>
-                            <path d="M222 164 L242 158 L262 161 L282 150 L302 154 L322 145 L342 148 L362 141 L362 166 L222 166 Z" fill="url(#cpuArea)" />
-                            <polyline points="222,164 242,158 262,161 282,150 302,154 322,145 342,148 362,141" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round" />
-
-                            <!-- GPU Mini Stat -->
-                            <rect x="386" y="102" width="164" height="72" rx="8" fill="#0e1420" stroke="#243047" />
-                            <text x="398" y="121" fill="#9fb0c8" font-family="-apple-system, Segoe UI, sans-serif" font-size="10.5">GPU Load</text>
-                            <text x="398" y="143" fill="#34d399" font-family="-apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">41%</text>
-                            <text x="448" y="142" fill="#9fb0c8" font-family="ui-monospace, Consolas, monospace" font-size="10">58°C</text>
-                            <path d="M398 164 L418 154 L438 156 L458 148 L478 151 L498 142 L518 145 L538 138 L538 166 L398 166 Z" fill="url(#gpuArea)" />
-                            <polyline points="398,164 418,154 438,156 458,148 478,151 498,142 518,145 538,138" fill="none" stroke="#34d399" stroke-width="2" stroke-linejoin="round" />
-
-                            <!-- RAM Bar -->
-                            <text x="210" y="199" fill="#9fb0c8" font-family="-apple-system, Segoe UI, sans-serif" font-size="10.5">Memory</text>
-                            <text x="480" y="199" fill="#e8eff9" font-family="ui-monospace, Consolas, monospace" font-size="10">14.2 / 32 GB</text>
-                            <rect x="210" y="207" width="340" height="7" rx="3.5" fill="#1e293b" />
-                            <rect x="210" y="207" width="152" height="7" rx="3.5" fill="#38bdf8" />
-
-                            <!-- Disk Bar -->
-                            <text x="210" y="236" fill="#9fb0c8" font-family="-apple-system, Segoe UI, sans-serif" font-size="10.5">NVMe Storage</text>
-                            <text x="487" y="236" fill="#e8eff9" font-family="ui-monospace, Consolas, monospace" font-size="10">412 / 1000 GB</text>
-                            <rect x="210" y="244" width="340" height="7" rx="3.5" fill="#1e293b" />
-                            <rect x="210" y="244" width="140" height="7" rx="3.5" fill="#34d399" />
-
-                            <!-- Audio Output Card -->
-                            <rect x="588" y="62" width="272" height="148" rx="12" fill="#121826" stroke="#243047" />
-                            <text x="608" y="88" fill="#e8eff9" font-family="-apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="600">Audio Output</text>
-                            <rect x="608" y="102" width="232" height="36" rx="8" fill="#18273e" stroke="#38bdf8" stroke-opacity="0.7" />
-                            <circle cx="626" cy="120" r="6" fill="#38bdf8" />
-                            <text x="642" y="124" fill="#e8eff9" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="600">Studio Headphones</text>
-                            <text x="794" y="124" fill="#38bdf8" font-family="-apple-system, Segoe UI, sans-serif" font-size="10" font-weight="600">Active</text>
-
-                            <rect x="608" y="146" width="232" height="36" rx="8" fill="#0e1420" stroke="#243047" />
-                            <circle cx="626" cy="164" r="6" fill="none" stroke="#9fb0c8" stroke-width="1.5" />
-                            <text x="642" y="168" fill="#9fb0c8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5">Desk Monitors (USB)</text>
-
-                            <!-- Volume Slider -->
-                            <rect x="608" y="193" width="232" height="5" rx="2.5" fill="#1e293b" />
-                            <rect x="608" y="193" width="160" height="5" rx="2.5" fill="#38bdf8" />
-                            <circle cx="768" cy="195.5" r="5" fill="#e8eff9" />
-
-                            <!-- Smart TV Control Card -->
-                            <rect x="190" y="282" width="268" height="128" rx="12" fill="#121826" stroke="#243047" />
-                            <circle cx="212" cy="306" r="4" fill="#34d399" />
-                            <text x="223" y="310" fill="#e8eff9" font-family="-apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="600">LG webOS TV</text>
-                            <text x="382" y="310" fill="#9fb0c8" font-family="-apple-system, Segoe UI, sans-serif" font-size="10">Living Room</text>
-
-                            <rect x="210" y="328" width="70" height="30" rx="7" fill="#18273e" stroke="#38bdf8" stroke-opacity="0.45" />
-                            <text x="245" y="347" text-anchor="middle" fill="#e8eff9" font-family="-apple-system, Segoe UI, sans-serif" font-size="11" font-weight="600">Power</text>
-                            <rect x="289" y="328" width="70" height="30" rx="7" fill="#0e1420" stroke="#243047" />
-                            <text x="324" y="347" text-anchor="middle" fill="#9fb0c8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11">Mute</text>
-                            <rect x="368" y="328" width="70" height="30" rx="7" fill="#0e1420" stroke="#243047" />
-                            <text x="403" y="347" text-anchor="middle" fill="#9fb0c8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11">HDMI 1</text>
-
-                            <text x="210" y="384" fill="#9fb0c8" font-family="-apple-system, Segoe UI, sans-serif" font-size="10">Volume</text>
-                            <text x="415" y="384" fill="#e8eff9" font-family="ui-monospace, Consolas, monospace" font-size="10">34%</text>
-                            <rect x="210" y="391" width="228" height="6" rx="3" fill="#1e293b" />
-                            <rect x="210" y="391" width="82" height="6" rx="3" fill="#34d399" />
-
-                            <!-- Quick Launch Tiles Card -->
-                            <rect x="476" y="282" width="178" height="128" rx="12" fill="#121826" stroke="#243047" />
-                            <text x="494" y="308" fill="#e8eff9" font-family="-apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600">Quick Tiles</text>
-                            <rect x="494" y="322" width="66" height="34" rx="7" fill="#182133" stroke="#243047" />
-                            <text x="527" y="343" text-anchor="middle" fill="#e8eff9" font-family="-apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="600">OBS</text>
-                            <rect x="570" y="322" width="66" height="34" rx="7" fill="#182133" stroke="#243047" />
-                            <text x="603" y="343" text-anchor="middle" fill="#e8eff9" font-family="-apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="600">Steam</text>
-                            <rect x="494" y="364" width="66" height="34" rx="7" fill="#182133" stroke="#243047" />
-                            <text x="527" y="385" text-anchor="middle" fill="#e8eff9" font-family="-apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="600">Spotify</text>
-                            <rect x="570" y="364" width="66" height="34" rx="7" fill="#182133" stroke="#243047" />
-                            <text x="603" y="385" text-anchor="middle" fill="#e8eff9" font-family="-apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="600">Notes</text>
-
-                            <!-- LAN Pairing QR Card -->
-                            <rect x="588" y="226" width="272" height="40" rx="10" fill="#121826" stroke="#243047" />
-                            <circle cx="608" cy="246" r="4" fill="#38bdf8" />
-                            <text x="620" y="250" fill="#e8eff9" font-family="-apple-system, Segoe UI, sans-serif" font-size="11" font-weight="600">Session Token Active</text>
-                            <text x="795" y="250" fill="#34d399" font-family="ui-monospace, Consolas, monospace" font-size="10">Secured</text>
-
-                            <rect x="672" y="282" width="188" height="128" rx="12" fill="#121826" stroke="#243047" />
-                            <text x="690" y="308" fill="#e8eff9" font-family="-apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600">Phone Pairing</text>
-                            <text x="690" y="328" fill="#9fb0c8" font-family="-apple-system, Segoe UI, sans-serif" font-size="10">Scan on local Wi-Fi</text>
-                            <text x="690" y="346" fill="#9fb0c8" font-family="ui-monospace, Consolas, monospace" font-size="9.5">Auth: QR Token</text>
-                            <rect x="690" y="362" width="66" height="22" rx="11" fill="#0f2922" stroke="#34d399" stroke-opacity="0.45" />
-                            <text x="723" y="376.5" text-anchor="middle" fill="#34d399" font-family="-apple-system, Segoe UI, sans-serif" font-size="9.5" font-weight="600">Ready</text>
-
-                            <!-- Stylized QR Code -->
-                            <rect x="772" y="320" width="72" height="72" rx="7" fill="#e8eff9" />
-                            <g fill="#0b0f17">
-                                <!-- Top-left finder -->
-                                <rect x="778" y="326" width="18" height="18" rx="2" />
-                                <rect x="781" y="329" width="12" height="12" fill="#e8eff9" />
-                                <rect x="784" y="332" width="6" height="6" />
-                                <!-- Top-right finder -->
-                                <rect x="820" y="326" width="18" height="18" rx="2" />
-                                <rect x="823" y="329" width="12" height="12" fill="#e8eff9" />
-                                <rect x="826" y="332" width="6" height="6" />
-                                <!-- Bottom-left finder -->
-                                <rect x="778" y="368" width="18" height="18" rx="2" />
-                                <rect x="781" y="371" width="12" height="12" fill="#e8eff9" />
-                                <rect x="784" y="374" width="6" height="6" />
-                                <!-- Data modules -->
-                                <rect x="802" y="328" width="5" height="5" />
-                                <rect x="810" y="334" width="5" height="5" />
-                                <rect x="802" y="340" width="5" height="5" />
-                                <rect x="780" y="350" width="6" height="6" />
-                                <rect x="790" y="354" width="6" height="6" />
-                                <rect x="802" y="350" width="6" height="6" />
-                                <rect x="814" y="350" width="6" height="6" />
-                                <rect x="826" y="354" width="6" height="6" />
-                                <rect x="833" y="364" width="5" height="5" />
-                                <rect x="804" y="364" width="6" height="6" />
-                                <rect x="816" y="366" width="6" height="6" />
-                                <rect x="802" y="378" width="6" height="6" />
-                                <rect x="814" y="376" width="5" height="5" />
-                                <rect x="824" y="378" width="12" height="8" />
-                            </g>
-                        </svg>
+                <div class="hero-showcase" aria-label="HelmDeck desktop and mobile screenshots">
+                    <div class="desktop-frame">
+                        <div class="desktop-frame-bar" aria-hidden="true">
+                            <span class="frame-dot red"></span>
+                            <span class="frame-dot amber"></span>
+                            <span class="frame-dot green"></span>
+                            <span class="frame-url">http://127.0.0.1:8000 — HelmDeck Local Dashboard</span>
+                        </div>
+                        <img src="assets/helmdeck-desktop.png" width="1440" height="900"
+                            alt="HelmDeck desktop landscape dashboard showing live CPU/GPU telemetry, Now Playing media controls, LG TV integration, WiZ Lights glow card, AirDrop, and latest notes" />
+                    </div>
+                    <div class="phone-frame">
+                        <div class="phone-notch" aria-hidden="true"></div>
+                        <img src="assets/helmdeck-mobile.png" width="390" height="844"
+                            alt="HelmDeck mobile vertical dashboard on a phone viewport with quick-action chips, Now Playing, game launch tiles, and bottom navigation" />
                     </div>
                 </div>
-                <p class="mockup-caption">Illustrative interface preview of the local HelmDeck dashboard running at <code>localhost</code>.</p>
+                <p class="mockup-caption">Real HelmDeck v1.0 desktop and mobile dashboard screenshots running locally on <code>localhost</code>.</p>
             </div>
         </section>
 
