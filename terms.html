@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terms of Service — HelmDeck</title>
+    <meta name="description"
+        content="Terms of Service and digital license terms for HelmDeck v1.0 ($24.99 one-time purchase for Windows 10/11)." />
+    <meta property="og:title" content="Terms of Service — HelmDeck" />
+    <meta property="og:description"
+        content="License scope, $24.99 one-time pricing, digital delivery terms, and support details for HelmDeck v1.0." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HelmDeck" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#0b0f17" />
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f17' stroke='%2338bdf8' stroke-width='2'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%2338bdf8'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%2334d399'/%3E%3Crect x='7' y='17' width='18' height='8' rx='2' fill='%231e293b' stroke='%2338bdf8' stroke-width='1.5'/%3E%3C/svg%3E" />
+    <style>
+        :root {
+            --bg: #0b0f17;
+            --surface: #121826;
+            --border: #243047;
+            --text: #e8eff9;
+            --muted: #9fb0c8;
+            --accent: #38bdf8;
+            --radius: 14px;
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        code {
+            font-family: var(--mono);
+            font-size: 0.9em;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            padding: 1px 6px;
+            border-radius: 5px;
+            color: #bae6fd;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            background: var(--accent);
+            color: #06101c;
+            font-weight: 700;
+            padding: 10px 16px;
+            border-radius: 0 0 8px 0;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            left: 0;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            background: rgba(11, 15, 23, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 64px;
+            gap: 16px;
+            padding: 10px 0;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.12rem;
+            color: var(--text);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .brand:hover {
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 0.92rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover,
+        .nav-links a[aria-current="page"] {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .nav-links a[aria-current="page"] {
+            color: var(--accent);
+        }
+
+        main {
+            flex: 1;
+            padding: 40px 0 64px;
+        }
+
+        .doc-wrap {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 0.92rem;
+            color: var(--muted);
+        }
+
+        .back:hover {
+            color: var(--text);
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+        }
+
+        h1 {
+            font-size: clamp(1.65rem, 3vw, 2.05rem);
+            margin-bottom: 8px;
+            letter-spacing: -0.015em;
+        }
+
+        .updated {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 26px;
+        }
+
+        h2 {
+            font-size: 1.15rem;
+            margin: 26px 0 8px;
+            color: var(--text);
+        }
+
+        p,
+        li {
+            color: var(--muted);
+            font-size: 0.96rem;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        footer {
+            margin-top: auto;
+            border-top: 1px solid var(--border);
+            background: rgba(11, 15, 23, 0.65);
+            padding: 28px 0;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--muted);
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .nav {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                padding: 12px 0;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 10px 14px;
+                font-size: 0.84rem;
+            }
+
+            .card {
+                padding: 24px 20px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header>
+        <div class="container nav">
+            <a class="brand" href="index.html" aria-label="HelmDeck home">
+                <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect width="32" height="32" rx="8" fill="#121826" stroke="#38bdf8" stroke-width="2" />
+                    <rect x="7" y="7" width="8" height="8" rx="2" fill="#38bdf8" />
+                    <rect x="17" y="7" width="8" height="8" rx="2" fill="#34d399" />
+                    <rect x="7" y="17" width="18" height="8" rx="2" fill="#182133" stroke="#38bdf8" stroke-width="1.5" />
+                </svg>
+                <span>HelmDeck</span>
+            </a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="index.html#features">Features</a>
+                <a href="index.html#pricing">Pricing</a>
+                <a href="index.html#faq">FAQ</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="refund.html">Refunds</a>
+                <a href="terms.html" aria-current="page">Terms</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <div class="container">
+            <div class="doc-wrap">
+                <a class="back" href="index.html">&larr; Back to HelmDeck</a>
+                <article class="card">
+                    <h1>Terms of Service</h1>
+                    <p class="updated">Last updated: December 23, 2026</p>
+
+                    <p>These Terms of Service govern your purchase and use of <strong>HelmDeck</strong>, a local-first
+                        desktop application operated by <strong>Kushagra Mishra</strong>. By purchasing or running
+                        HelmDeck, you agree to these terms.</p>
+
+                    <h2>1. Product &amp; Pricing</h2>
+                    <p>HelmDeck v1.0 is sold as a personal digital software license for Windows 10 and Windows 11
+                        (64-bit) at a one-time price of <strong>$24.99 USD</strong> (plus any applicable taxes collected
+                        at checkout by Dodo Payments). There is no recurring subscription.</p>
+
+                    <h2>2. Digital Delivery</h2>
+                    <p>Upon completing checkout through <strong>Dodo Payments</strong>, your download link for
+                        <code>HelmDeck.exe</code> and your license key are delivered electronically to the email address
+                        provided at checkout. If you do not receive your delivery email, contact <a
+                            href="mailto:support@helmdeck.app">support@helmdeck.app</a> with your receipt ID.</p>
+
+                    <h2>3. License Grant &amp; Restrictions</h2>
+                    <ul>
+                        <li>You are granted a non-exclusive, non-transferable personal license to download and run
+                            HelmDeck v1.0 (including minor v1.x updates) on your personal Windows computer(s).</li>
+                        <li>You may not redistribute, resell, sublicense, or publicly share your license key or the
+                            <code>HelmDeck.exe</code> installer.</li>
+                    </ul>
+
+                    <h2>4. Refunds</h2>
+                    <p>Eligible purchases are covered by our 14-day <a href="refund.html">Refund Policy</a>. If a refund
+                        is approved and issued, the associated license key may be deactivated.</p>
+
+                    <h2>5. Disclaimer of Warranty</h2>
+                    <p>HelmDeck is provided &ldquo;as is&rdquo; without warranties of any kind, express or implied.
+                        Optional third-party integrations (such as HWiNFO sensors or LG webOS TVs) depend on your local
+                        hardware, firmware, and network configuration.</p>
+
+                    <h2>6. Privacy &amp; Contact</h2>
+                    <p>Your use of this website and purchase is also governed by our <a href="privacy.html">Privacy
+                            Policy</a>. For questions, licensing inquiries, or technical support, email <a
+                            href="mailto:support@helmdeck.app">support@helmdeck.app</a>.</p>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <div>&copy; 2026 HelmDeck. Operated by Kushagra Mishra. Contact: <a
+                    href="mailto:support@helmdeck.app">support@helmdeck.app</a></div>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="refund.html">Refund Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="mailto:support@helmdeck.app">Support</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
