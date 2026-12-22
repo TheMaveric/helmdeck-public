@@ -67,6 +67,16 @@
             -webkit-font-smoothing: antialiased;
         }
 
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            pointer-events: none;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E");
+        }
+
         a {
             color: var(--accent);
             text-decoration: none;
@@ -162,8 +172,31 @@
         .nav-links a {
             color: var(--muted);
             font-weight: 500;
-            transition: color 0.15s ease;
+            transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1);
             white-space: nowrap;
+        }
+
+        .btn,
+        .gallery-toggle button,
+        .lightbox-close,
+        .lightbox-nav {
+            transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                background 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn:active,
+        .gallery-toggle button:active,
+        .lightbox-close:active,
+        .lightbox-nav:active {
+            transform: scale(0.98);
+        }
+
+        .price,
+        .trust-strip,
+        .nav-cta {
+            font-variant-numeric: tabular-nums;
         }
 
         .nav-links a:hover,
@@ -356,7 +389,8 @@
             border: 1px solid var(--border);
             border-radius: var(--radius);
             padding: 24px;
-            transition: border-color 0.15s ease, transform 0.15s ease;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .card:hover {
@@ -407,6 +441,19 @@
             text-align: center;
         }
 
+        .gallery-toggle {
+            max-width: 100%;
+            overflow-x: auto;
+            scroll-snap-type: x proximity;
+            scrollbar-width: none;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+        }
+
+        .gallery-toggle::-webkit-scrollbar {
+            display: none;
+        }
+
         .gallery-toggle button {
             border: 0;
             border-radius: 7px;
@@ -416,6 +463,8 @@
             font: inherit;
             font-weight: 650;
             cursor: pointer;
+            scroll-snap-align: center;
+            flex: 0 0 auto;
         }
 
         .gallery-toggle button[aria-pressed="true"] {
@@ -434,6 +483,7 @@
             border: 1px solid var(--border);
             border-radius: var(--radius);
             overflow: hidden;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
         }
 
         .gallery-card:last-child {
@@ -449,6 +499,7 @@
             aspect-ratio: 16 / 10;
             object-fit: cover;
             background: var(--surface-3);
+            cursor: zoom-in;
         }
 
         .gallery-card[data-view="mobile"] img {
@@ -461,6 +512,110 @@
             font-size: 0.96rem;
         }
 
+        .image-shell {
+            position: relative;
+            overflow: hidden;
+            background: var(--surface-3);
+        }
+
+        .image-shell::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.07) 48%, transparent 76%);
+            transform: translateX(-100%);
+            animation: image-shimmer 1.35s infinite;
+        }
+
+        .image-shell.is-loaded::before {
+            display: none;
+        }
+
+        @keyframes image-shimmer {
+            to { transform: translateX(100%); }
+        }
+
+        [role="button"][data-lightbox-index] {
+            cursor: zoom-in;
+        }
+
+        .desktop-image-shell {
+            aspect-ratio: 16 / 10;
+        }
+
+        .phone-image-shell {
+            aspect-ratio: 390 / 844;
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: grid;
+            place-items: center;
+            padding: 52px 72px;
+            background: rgba(3, 7, 12, 0.92);
+            backdrop-filter: blur(12px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 220ms;
+        }
+
+        .lightbox.is-open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: calc(100vh - 104px);
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+        }
+
+        .lightbox-close,
+        .lightbox-nav {
+            position: absolute;
+            border: 1px solid var(--border-strong);
+            background: rgba(18, 24, 38, 0.92);
+            color: var(--text);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        .lightbox-close { top: 18px; right: 18px; }
+        .lightbox-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+        .lightbox-next { right: 18px; top: 50%; transform: translateY(-50%); }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--muted);
+            font-size: 0.84rem;
+            text-align: center;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
         .pricing-card {
             max-width: 480px;
             margin: 0 auto;
@@ -469,7 +624,7 @@
             border-radius: 16px;
             padding: 36px 32px;
             text-align: center;
-            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.4), 0 0 40px rgba(56, 189, 248, 0.12);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 48px rgba(0, 0, 0, 0.4), 0 0 40px rgba(56, 189, 248, 0.12);
         }
 
         .pricing-eyebrow {
@@ -607,6 +762,20 @@
             padding: 0 4px;
         }
 
+        .hero-showcase::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 78%;
+            height: 72%;
+            left: 11%;
+            bottom: -8%;
+            border-radius: 50%;
+            background: radial-gradient(ellipse, rgba(56, 189, 248, 0.24), rgba(56, 189, 248, 0.08) 42%, transparent 72%);
+            filter: blur(24px);
+            pointer-events: none;
+        }
+
         .desktop-frame {
             flex: 1 1 78%;
             min-width: 0;
@@ -615,6 +784,7 @@
             border-radius: 16px;
             overflow: hidden;
             box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.06),
                 0 28px 60px rgba(0, 0, 0, 0.55),
                 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
         }
@@ -654,6 +824,8 @@
             display: block;
             width: 100%;
             height: auto;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
         }
 
         .phone-frame {
@@ -665,6 +837,7 @@
             border-radius: 26px;
             padding: 8px 6px;
             box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.06),
                 0 24px 50px rgba(0, 0, 0, 0.65),
                 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
         }
@@ -681,6 +854,8 @@
             display: block;
             width: 100%;
             height: auto;
+            aspect-ratio: 390 / 844;
+            object-fit: cover;
             border-radius: 18px;
         }
 
@@ -772,6 +947,41 @@
                 justify-content: center;
             }
         }
+
+        @media (max-width: 390px) {
+            .container {
+                padding-inline: 12px;
+            }
+
+            .nav {
+                gap: 6px;
+            }
+
+            .nav-links {
+                width: 100%;
+                gap: 7px 10px;
+                font-size: 0.78rem;
+                line-height: 1.25;
+            }
+
+            .nav-links a {
+                padding-block: 3px;
+            }
+
+            .cta-row .btn,
+            .buy-btn {
+                padding-inline: 14px;
+            }
+
+            .gallery-toggle {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .lightbox {
+                padding-inline: 54px;
+            }
+        }
     </style>
 </head>
 
@@ -819,7 +1029,7 @@
                     <span><span class="check" aria-hidden="true">✓</span> $24.99 one-time license</span>
                     <span><span class="check" aria-hidden="true">✓</span> Windows 10/11 (64-bit)</span>
                     <span><span class="check" aria-hidden="true">✓</span> Zero cloud relay</span>
-                    <span><span class="check" aria-hidden="true">✓</span> 3 calendar days refund policy</span>
+                    <span><span class="check" aria-hidden="true">✓</span> 3-day (3 calendar days) refund policy</span>
                 </div>
 
                 <div class="hero-showcase" aria-label="HelmDeck desktop and mobile screenshots">
@@ -830,13 +1040,19 @@
                             <span class="frame-dot green"></span>
                             <span class="frame-url">http://127.0.0.1:8000 — HelmDeck Local Dashboard</span>
                         </div>
-                        <img src="assets/helmdeck-desktop.png" width="1440" height="900"
-                            alt="HelmDeck desktop landscape dashboard showing live CPU/GPU telemetry, Now Playing media controls, LG TV integration, WiZ Lights glow card, AirDrop, and latest notes" />
+                        <div class="image-shell desktop-image-shell">
+                            <img src="assets/helmdeck-desktop.png" width="1440" height="900" decoding="async"
+                                data-lightbox-index="10" tabindex="0" role="button"
+                                alt="HelmDeck desktop landscape dashboard showing live CPU/GPU telemetry, Now Playing media controls, LG TV integration, WiZ Lights glow card, AirDrop, and latest notes" />
+                        </div>
                     </div>
                     <div class="phone-frame">
                         <div class="phone-notch" aria-hidden="true"></div>
-                        <img src="assets/helmdeck-mobile.png" width="390" height="844"
-                            alt="HelmDeck mobile vertical dashboard on a phone viewport with quick-action chips, Now Playing, game launch tiles, and bottom navigation" />
+                        <div class="image-shell phone-image-shell">
+                            <img src="assets/helmdeck-mobile.png" width="390" height="844" decoding="async"
+                                data-lightbox-index="11" tabindex="0" role="button"
+                                alt="HelmDeck mobile vertical dashboard on a phone viewport with quick-action chips, Now Playing, game launch tiles, and bottom navigation" />
+                        </div>
                     </div>
                 </div>
                 <p class="mockup-caption">Real HelmDeck v1.0 desktop and mobile dashboard screenshots running locally on <code>localhost</code>.</p>
@@ -935,38 +1151,53 @@
                     </div>
                     <div class="gallery-grid">
                         <figure class="gallery-card" data-view="desktop">
-                            <img src="assets/helmdeck-lights-desktop.png"
-                                data-desktop="assets/helmdeck-lights-desktop.png"
-                                data-mobile="assets/helmdeck-lights-mobile.png"
-                                alt="HelmDeck lights desktop view" />
+                            <div class="image-shell">
+                                <img src="assets/helmdeck-lights-desktop.png" decoding="async"
+                                    data-desktop="assets/helmdeck-lights-desktop.png"
+                                    data-mobile="assets/helmdeck-lights-mobile.png"
+                                    data-lightbox-base="0" tabindex="0" role="button"
+                                    alt="HelmDeck lights desktop view" />
+                            </div>
                             <h3>Lights</h3>
                         </figure>
                         <figure class="gallery-card" data-view="desktop">
-                            <img src="assets/helmdeck-pc-desktop.png"
-                                data-desktop="assets/helmdeck-pc-desktop.png"
-                                data-mobile="assets/helmdeck-pc-mobile.png"
-                                alt="HelmDeck PC desktop view" />
+                            <div class="image-shell">
+                                <img src="assets/helmdeck-pc-desktop.png" decoding="async"
+                                    data-desktop="assets/helmdeck-pc-desktop.png"
+                                    data-mobile="assets/helmdeck-pc-mobile.png"
+                                    data-lightbox-base="1" tabindex="0" role="button"
+                                    alt="HelmDeck PC desktop view" />
+                            </div>
                             <h3>PC</h3>
                         </figure>
                         <figure class="gallery-card" data-view="desktop">
-                            <img src="assets/helmdeck-system-desktop.png"
-                                data-desktop="assets/helmdeck-system-desktop.png"
-                                data-mobile="assets/helmdeck-system-mobile.png"
-                                alt="HelmDeck system desktop view" />
+                            <div class="image-shell">
+                                <img src="assets/helmdeck-system-desktop.png" decoding="async"
+                                    data-desktop="assets/helmdeck-system-desktop.png"
+                                    data-mobile="assets/helmdeck-system-mobile.png"
+                                    data-lightbox-base="2" tabindex="0" role="button"
+                                    alt="HelmDeck system desktop view" />
+                            </div>
                             <h3>System</h3>
                         </figure>
                         <figure class="gallery-card" data-view="desktop">
-                            <img src="assets/helmdeck-system-tactical-desktop.png"
-                                data-desktop="assets/helmdeck-system-tactical-desktop.png"
-                                data-mobile="assets/helmdeck-system-tactical-mobile.png"
-                                alt="HelmDeck tactical system desktop view" />
+                            <div class="image-shell">
+                                <img src="assets/helmdeck-system-tactical-desktop.png" decoding="async"
+                                    data-desktop="assets/helmdeck-system-tactical-desktop.png"
+                                    data-mobile="assets/helmdeck-system-tactical-mobile.png"
+                                    data-lightbox-base="3" tabindex="0" role="button"
+                                    alt="HelmDeck tactical system desktop view" />
+                            </div>
                             <h3>Tactical System</h3>
                         </figure>
                         <figure class="gallery-card" data-view="desktop">
-                            <img src="assets/helmdeck-tv-desktop.png"
-                                data-desktop="assets/helmdeck-tv-desktop.png"
-                                data-mobile="assets/helmdeck-tv-mobile.png"
-                                alt="HelmDeck TV desktop view" />
+                            <div class="image-shell">
+                                <img src="assets/helmdeck-tv-desktop.png" decoding="async"
+                                    data-desktop="assets/helmdeck-tv-desktop.png"
+                                    data-mobile="assets/helmdeck-tv-mobile.png"
+                                    data-lightbox-base="4" tabindex="0" role="button"
+                                    alt="HelmDeck TV desktop view" />
+                            </div>
                             <h3>TV</h3>
                         </figure>
                     </div>
@@ -989,7 +1220,7 @@
                         <li>Live system telemetry &amp; audio device switcher</li>
                         <li>LG webOS TV integration &amp; customizable launch tiles</li>
                         <li>Minor v1.x updates included</li>
-                        <li>3 calendar days refund policy (<a href="refund.html">read details</a>)</li>
+                        <li>3-day refund policy (<a href="refund.html">read details</a>)</li>
                     </ul>
                     <!-- TODO: Replace mailto: placeholder with the live checkout partner URL -->
                     <a id="buy" class="btn btn-primary buy-btn"
@@ -1023,7 +1254,7 @@
                     <div class="faq-item">
                         <h3>How do I get support or request a refund?</h3>
                         <p>Email <a href="mailto:support@helmdeck.app">support@helmdeck.app</a> with your order email or
-                            checkout partner receipt ID. Eligible purchases are covered by our 3 calendar days <a
+                            checkout partner receipt ID. Eligible purchases are covered by our 3-day (3 calendar days) <a
                                 href="refund.html">Refund Policy</a>.</p>
                     </div>
                 </div>
@@ -1043,9 +1274,104 @@
             </div>
         </div>
     </footer>
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot inspection" aria-hidden="true">
+        <button class="lightbox-close" type="button" aria-label="Close screenshot">&times;</button>
+        <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous screenshot">&larr;</button>
+        <img class="lightbox-image" src="" alt="" decoding="async" />
+        <button class="lightbox-nav lightbox-next" type="button" aria-label="Next screenshot">&rarr;</button>
+        <div class="lightbox-caption" aria-live="polite"></div>
+    </div>
     <script>
         const galleryButtons = document.querySelectorAll("[data-gallery-view]");
         const galleryImages = document.querySelectorAll(".gallery-card img");
+        const lightbox = document.querySelector(".lightbox");
+        const lightboxImage = document.querySelector(".lightbox-image");
+        const lightboxCaption = document.querySelector(".lightbox-caption");
+        const lightboxClose = document.querySelector(".lightbox-close");
+        const lightboxPrev = document.querySelector(".lightbox-prev");
+        const lightboxNext = document.querySelector(".lightbox-next");
+
+        const lightboxItems = [
+            { src: "assets/helmdeck-lights-desktop.png", label: "Lights — Desktop" },
+            { src: "assets/helmdeck-pc-desktop.png", label: "PC — Desktop" },
+            { src: "assets/helmdeck-system-desktop.png", label: "System — Desktop" },
+            { src: "assets/helmdeck-system-tactical-desktop.png", label: "Tactical System — Desktop" },
+            { src: "assets/helmdeck-tv-desktop.png", label: "TV — Desktop" },
+            { src: "assets/helmdeck-lights-mobile.png", label: "Lights — Mobile" },
+            { src: "assets/helmdeck-pc-mobile.png", label: "PC — Mobile" },
+            { src: "assets/helmdeck-system-mobile.png", label: "System — Mobile" },
+            { src: "assets/helmdeck-system-tactical-mobile.png", label: "Tactical System — Mobile" },
+            { src: "assets/helmdeck-tv-mobile.png", label: "TV — Mobile" },
+            { src: "assets/helmdeck-desktop.png", label: "Hero — Desktop" },
+            { src: "assets/helmdeck-mobile.png", label: "Hero — Mobile" }
+        ];
+        let lightboxIndex = 0;
+        let lightboxReturnTarget = null;
+
+        function markImageLoaded(image) {
+            const shell = image.closest(".image-shell");
+            if (shell) shell.classList.add("is-loaded");
+        }
+
+        document.querySelectorAll("img[src^='assets/']").forEach(function (image) {
+            if (image.complete) markImageLoaded(image);
+            image.addEventListener("load", function () { markImageLoaded(image); });
+        });
+
+        function showLightboxItem(index) {
+            lightboxIndex = (index + lightboxItems.length) % lightboxItems.length;
+            const item = lightboxItems[lightboxIndex];
+            lightboxImage.src = item.src;
+            lightboxImage.alt = item.label + " screenshot";
+            lightboxCaption.textContent = item.label + " (" + (lightboxIndex + 1) + "/" + lightboxItems.length + ")";
+        }
+
+        function openLightbox(index) {
+            lightboxReturnTarget = document.activeElement;
+            showLightboxItem(index);
+            lightbox.classList.add("is-open");
+            lightbox.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+            lightboxClose.focus();
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove("is-open");
+            lightbox.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+            if (lightboxReturnTarget) lightboxReturnTarget.focus();
+        }
+
+        document.querySelectorAll("[data-lightbox-index], [data-lightbox-base]").forEach(function (image) {
+            function activate() {
+                if (image.dataset.lightboxIndex !== undefined) {
+                    openLightbox(Number(image.dataset.lightboxIndex));
+                } else {
+                    const base = Number(image.dataset.lightboxBase);
+                    openLightbox(image.closest(".gallery-card").dataset.view === "mobile" ? base + 5 : base);
+                }
+            }
+            image.addEventListener("click", activate);
+            image.addEventListener("keydown", function (event) {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    activate();
+                }
+            });
+        });
+
+        lightboxClose.addEventListener("click", closeLightbox);
+        lightboxPrev.addEventListener("click", function () { showLightboxItem(lightboxIndex - 1); });
+        lightboxNext.addEventListener("click", function () { showLightboxItem(lightboxIndex + 1); });
+        lightbox.addEventListener("click", function (event) {
+            if (event.target === lightbox) closeLightbox();
+        });
+        document.addEventListener("keydown", function (event) {
+            if (!lightbox.classList.contains("is-open")) return;
+            if (event.key === "Escape") closeLightbox();
+            if (event.key === "ArrowLeft") showLightboxItem(lightboxIndex - 1);
+            if (event.key === "ArrowRight") showLightboxItem(lightboxIndex + 1);
+        });
 
         galleryButtons.forEach(function (button) {
             button.addEventListener("click", function () {
@@ -1059,6 +1385,8 @@
                     image.src = image.dataset[view];
                     image.alt = image.alt.replace(/ (desktop|mobile) view$/, " " + view + " view");
                     image.closest(".gallery-card").dataset.view = view;
+                    const shell = image.closest(".image-shell");
+                    if (shell) shell.classList.remove("is-loaded");
                 });
             });
         });
