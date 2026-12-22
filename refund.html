@@ -9,7 +9,7 @@
         content="3 calendar days Refund Policy for HelmDeck v1.0 ($24.99 one-time personal license) purchased through our checkout partner." />
     <meta property="og:title" content="Refund Policy — HelmDeck" />
     <meta property="og:description"
-        content="Straightforward 3 calendar days refund window for HelmDeck v1.0 one-time digital licenses purchased through our checkout partner." />
+        content="Straightforward 3-day refund window for HelmDeck v1.0 one-time digital licenses purchased through our checkout partner." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="HelmDeck" />
     <meta name="twitter:card" content="summary" />
@@ -285,6 +285,17 @@
                 justify-content: center;
             }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 
@@ -321,7 +332,7 @@
                     <p class="updated">Last updated: December 23, 2026</p>
 
                     <p>We want HelmDeck to work smoothly on your setup. If you are not satisfied with your purchase, we
-                        offer a straightforward <strong>3 calendar days refund window</strong> for personal licenses bought through
+                        offer a straightforward <strong>3-day refund window</strong> for personal licenses bought through
                         our checkout partner.</p>
 
                     <h2>1. Eligibility</h2>

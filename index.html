@@ -87,7 +87,9 @@
         }
 
         a:focus-visible,
-        button:focus-visible {
+        button:focus-visible,
+        summary:focus-visible,
+        [role="button"]:focus-visible {
             outline: 2px solid var(--accent);
             outline-offset: 3px;
             border-radius: 6px;
@@ -999,10 +1001,6 @@
                 font-size: 0.84rem;
             }
 
-            .nav-cta {
-                display: none;
-            }
-
             .hero {
                 padding: 46px 0 32px;
             }
@@ -1113,7 +1111,7 @@
 
             .view-tabs {
                 width: 100%;
-                justify-content: center;
+                justify-content: flex-start;
             }
 
             .lightbox {
