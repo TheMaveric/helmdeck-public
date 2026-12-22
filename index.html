@@ -543,43 +543,8 @@
         }
 
         .showcase-stage[data-mode="mobile"] .showcase-frame {
-            aspect-ratio: 16 / 10;
-        }
-
-        .mobile-showcase-grid {
-            display: none;
-            grid-template-columns: repeat(3, minmax(0, 280px));
-            justify-content: center;
-            gap: 22px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 28px;
-            padding: 24px;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 70px rgba(0, 0, 0, 0.28);
-        }
-
-        .mobile-showcase-grid figure {
-            min-width: 0;
-            text-align: center;
-        }
-
-        .mobile-showcase-grid img {
-            display: block;
-            width: 100%;
-            max-width: 280px;
-            height: auto;
-            margin: 0 auto;
-            border: 1px solid var(--border-strong);
-            border-radius: 24px;
-            object-fit: contain;
-            background: #090d14;
-            cursor: zoom-in;
-        }
-
-        .mobile-showcase-grid figcaption {
-            margin-top: 10px;
-            color: var(--muted);
-            font-size: 0.86rem;
+            height: min(680px, 78vh);
+            aspect-ratio: auto;
         }
 
         .showcase-preview {
@@ -590,6 +555,16 @@
             height: auto;
             object-fit: contain;
             cursor: zoom-in;
+        }
+
+        .showcase-stage[data-mode="mobile"] .showcase-preview {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            max-height: 100%;
+            border: 1px solid var(--border-strong);
+            border-radius: 24px;
+            background: #090d14;
         }
 
         .showcase-stage[data-mode="desktop"] .showcase-preview {
@@ -1084,11 +1059,6 @@
                 aspect-ratio: 4 / 3;
             }
 
-            .mobile-showcase-grid {
-                grid-template-columns: 1fr;
-                padding: 18px 12px;
-            }
-
             .grid-3 {
                 grid-template-columns: 1fr;
             }
@@ -1339,7 +1309,7 @@
                             <button type="button" role="tab" data-view-tab="lights" aria-selected="true">Lights</button>
                             <button type="button" role="tab" data-view-tab="pc" aria-selected="false">PC</button>
                             <button type="button" role="tab" data-view-tab="system" aria-selected="false">System</button>
-                            <button type="button" role="tab" data-view-tab="tactical" aria-selected="false">Tactical System</button>
+                            <button type="button" role="tab" data-view-tab="system-tactical" aria-selected="false">Tactical System</button>
                             <button type="button" role="tab" data-view-tab="tv" aria-selected="false">TV</button>
                         </div>
                         <div class="mode-toggle" role="group" aria-label="Screenshot device mode">
@@ -1357,28 +1327,6 @@
                         <figcaption id="showcase-caption" class="showcase-caption"
                             aria-live="polite">Controls local lights and ambient scenes from the desktop deck.</figcaption>
                     </figure>
-                    <div class="mobile-showcase-grid" aria-label="Mobile HelmDeck screenshots">
-                        <figure data-mobile-view="lights">
-                            <img src="assets/helmdeck-lights-mobile.png" decoding="async" alt="HelmDeck lights mobile view" tabindex="0" role="button" />
-                            <figcaption>Lights</figcaption>
-                        </figure>
-                        <figure data-mobile-view="pc">
-                            <img src="assets/helmdeck-pc-mobile.png" decoding="async" alt="HelmDeck PC mobile view" tabindex="0" role="button" />
-                            <figcaption>PC</figcaption>
-                        </figure>
-                        <figure data-mobile-view="system">
-                            <img src="assets/helmdeck-system-mobile.png" decoding="async" alt="HelmDeck system mobile view" tabindex="0" role="button" />
-                            <figcaption>System</figcaption>
-                        </figure>
-                        <figure data-mobile-view="tactical">
-                            <img src="assets/helmdeck-system-tactical-mobile.png" decoding="async" alt="HelmDeck tactical system mobile view" tabindex="0" role="button" />
-                            <figcaption>Tactical System</figcaption>
-                        </figure>
-                        <figure data-mobile-view="tv">
-                            <img src="assets/helmdeck-tv-mobile.png" decoding="async" alt="HelmDeck TV mobile view" tabindex="0" role="button" />
-                            <figcaption>TV</figcaption>
-                        </figure>
-                    </div>
                 </div>
             </div>
         </section>
@@ -1400,7 +1348,7 @@
                         <li>Minor v1.x updates included</li>
                         <li>3-day refund policy (<a href="refund.html">read details</a>)</li>
                     </ul>
-                    <!-- TODO: Replace mailto: placeholder with the live checkout partner URL -->
+                    <!-- TODO: Replace with live checkout partner URL -->
                     <a id="buy" class="btn btn-primary buy-btn"
                         href="mailto:support@helmdeck.app?subject=HelmDeck%20v1.0%20License">Get HelmDeck v1.0 &mdash; $24.99</a>
                     <p class="delivery-note">Instant digital delivery via our checkout partner. Covered by our
@@ -1466,7 +1414,6 @@
         const showcasePreview = document.querySelector("#showcase-preview");
         const showcaseFrame = document.querySelector(".showcase-frame");
         const showcaseCaption = document.querySelector("#showcase-caption");
-        const mobileShowcaseGrid = document.querySelector(".mobile-showcase-grid");
         const lightbox = document.querySelector(".lightbox");
         const lightboxImage = document.querySelector(".lightbox-image");
         const lightboxCaption = document.querySelector(".lightbox-caption");
@@ -1478,7 +1425,7 @@
             { key: "lights", label: "Lights", desktop: "assets/helmdeck-lights-desktop.png", mobile: "assets/helmdeck-lights-mobile.png", caption: "Controls local lights and ambient scenes from the desktop deck." },
             { key: "pc", label: "PC", desktop: "assets/helmdeck-pc-desktop.png", mobile: "assets/helmdeck-pc-mobile.png", caption: "Launches PC tools and shortcuts while keeping hardware controls close." },
             { key: "system", label: "System", desktop: "assets/helmdeck-system-desktop.png", mobile: "assets/helmdeck-system-mobile.png", caption: "Shows live system telemetry and performance status at a glance." },
-            { key: "tactical", label: "Tactical System", desktop: "assets/helmdeck-system-tactical-desktop.png", mobile: "assets/helmdeck-system-tactical-mobile.png", caption: "Combines system telemetry and control tiles in a tactical layout." },
+            { key: "system-tactical", label: "Tactical System", desktop: "assets/helmdeck-system-tactical-desktop.png", mobile: "assets/helmdeck-system-tactical-mobile.png", caption: "Combines system telemetry and control tiles in a tactical layout." },
             { key: "tv", label: "TV", desktop: "assets/helmdeck-tv-desktop.png", mobile: "assets/helmdeck-tv-mobile.png", caption: "Controls supported TVs and media playback over the local network." }
         ];
         const lightboxItems = showcaseItems.flatMap(function (item) {
@@ -1487,8 +1434,8 @@
                 { src: item.mobile, label: item.label + " — Mobile" }
             ];
         });
-        let selectedView = "lights";
-        let selectedMode = "desktop";
+        let activeView = "lights";
+        let activeDevice = "desktop";
         let lightboxIndex = 0;
         let lightboxReturnTarget = null;
 
@@ -1501,20 +1448,12 @@
         });
 
         function updateShowcase() {
-            const item = showcaseItems.find(function (entry) { return entry.key === selectedView; });
+            const item = showcaseItems.find(function (entry) { return entry.key === activeView; });
             showcaseFrame.classList.remove("is-loaded");
-            showcaseStage.dataset.mode = selectedMode;
-            showcaseStage.hidden = selectedMode === "mobile";
-            mobileShowcaseGrid.style.display = selectedMode === "mobile" ? "grid" : "none";
-
-            if (selectedMode === "desktop") {
-                showcasePreview.src = item.desktop;
-                showcasePreview.alt = "HelmDeck " + item.label + " desktop view";
-                showcaseCaption.textContent = item.caption;
-            } else {
-                const target = mobileShowcaseGrid.querySelector('[data-mobile-view="' + selectedView + '"]');
-                if (target) target.scrollIntoView({ block: "nearest", inline: "center" });
-            }
+            showcaseStage.dataset.mode = activeDevice;
+            showcasePreview.src = "assets/helmdeck-" + activeView + "-" + activeDevice + ".png";
+            showcasePreview.alt = "HelmDeck " + item.label + " " + activeDevice + " view";
+            showcaseCaption.textContent = item.caption;
         }
 
         function markImageLoaded(image) {
@@ -1552,9 +1491,9 @@
         }
 
         function activateShowcase() {
-            const item = showcaseItems.find(function (entry) { return entry.key === selectedView; });
+            const item = showcaseItems.find(function (entry) { return entry.key === activeView; });
             const itemIndex = showcaseItems.indexOf(item);
-            openLightbox(itemIndex * 2 + (selectedMode === "mobile" ? 1 : 0));
+            openLightbox(itemIndex * 2 + (activeDevice === "mobile" ? 1 : 0));
         }
 
         showcasePreview.addEventListener("click", activateShowcase);
@@ -1563,19 +1502,6 @@
                 event.preventDefault();
                 activateShowcase();
             }
-        });
-
-        mobileShowcaseGrid.querySelectorAll("img").forEach(function (image, index) {
-            function activateMobileImage() {
-                openLightbox(index * 2 + 1);
-            }
-            image.addEventListener("click", activateMobileImage);
-            image.addEventListener("keydown", function (event) {
-                if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    activateMobileImage();
-                }
-            });
         });
 
         lightboxClose.addEventListener("click", closeLightbox);
@@ -1593,7 +1519,7 @@
 
         viewTabs.forEach(function (button) {
             button.addEventListener("click", function () {
-                selectedView = button.dataset.viewTab;
+                activeView = button.dataset.viewTab;
                 viewTabs.forEach(function (item) {
                     item.setAttribute("aria-selected", String(item === button));
                 });
@@ -1603,7 +1529,7 @@
 
         galleryButtons.forEach(function (button) {
             button.addEventListener("click", function () {
-                selectedMode = button.dataset.galleryView;
+                activeDevice = button.dataset.galleryView;
                 galleryButtons.forEach(function (item) {
                     item.setAttribute("aria-pressed", String(item === button));
                 });
