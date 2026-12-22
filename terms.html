@@ -100,10 +100,10 @@
         }
 
         header {
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             background: rgba(11, 15, 23, 0.88);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             position: sticky;
             top: 0;
             z-index: 20;
@@ -150,6 +150,14 @@
         .nav-links a[aria-current="page"] {
             color: var(--text);
             text-decoration: none;
+        }
+
+        .nav-cta {
+            color: var(--accent) !important;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            background: rgba(56, 189, 248, 0.08);
+            padding: 5px 12px;
+            border-radius: 7px;
         }
 
         .nav-links a[aria-current="page"] {
@@ -296,11 +304,10 @@
             </a>
             <nav class="nav-links" aria-label="Main navigation">
                 <a href="index.html#features">Features</a>
+                <a href="index.html#more-views">Views</a>
                 <a href="index.html#pricing">Pricing</a>
                 <a href="index.html#faq">FAQ</a>
-                <a href="privacy.html">Privacy</a>
-                <a href="refund.html">Refunds</a>
-                <a href="terms.html" aria-current="page">Terms</a>
+                <a class="nav-cta" href="index.html#pricing">Buy &mdash; $24.99</a>
             </nav>
         </div>
     </header>
