@@ -388,6 +388,79 @@
             font-size: 0.94rem;
         }
 
+        .view-gallery {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .gallery-toggle {
+            display: inline-flex;
+            gap: 4px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+            margin: 0 auto 24px;
+        }
+
+        .gallery-toggle-wrap {
+            text-align: center;
+        }
+
+        .gallery-toggle button {
+            border: 0;
+            border-radius: 7px;
+            background: transparent;
+            color: var(--muted);
+            padding: 7px 14px;
+            font: inherit;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+        .gallery-toggle button[aria-pressed="true"] {
+            background: var(--accent);
+            color: #06101c;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .gallery-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .gallery-card:last-child {
+            grid-column: 1 / -1;
+            max-width: calc(50% - 9px);
+            width: 100%;
+            justify-self: center;
+        }
+
+        .gallery-card img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            background: var(--surface-3);
+        }
+
+        .gallery-card[data-view="mobile"] img {
+            aspect-ratio: 10 / 8;
+            object-fit: contain;
+        }
+
+        .gallery-card h3 {
+            padding: 12px 14px 14px;
+            font-size: 0.96rem;
+        }
+
         .pricing-card {
             max-width: 480px;
             margin: 0 auto;
@@ -660,6 +733,15 @@
                 padding: 44px 0;
                 scroll-margin-top: 104px;
             }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-card:last-child {
+                grid-column: auto;
+                max-width: none;
+            }
         }
 
         @media (max-width: 520px) {
@@ -737,7 +819,7 @@
                     <span><span class="check" aria-hidden="true">✓</span> $24.99 one-time license</span>
                     <span><span class="check" aria-hidden="true">✓</span> Windows 10/11 (64-bit)</span>
                     <span><span class="check" aria-hidden="true">✓</span> Zero cloud relay</span>
-                    <span><span class="check" aria-hidden="true">✓</span> 3-day refund policy</span>
+                    <span><span class="check" aria-hidden="true">✓</span> 3 calendar days refund policy</span>
                 </div>
 
                 <div class="hero-showcase" aria-label="HelmDeck desktop and mobile screenshots">
@@ -840,6 +922,58 @@
             </div>
         </section>
 
+        <section id="more-views" aria-labelledby="more-views-heading">
+            <div class="container">
+                <h2 class="section-title" id="more-views-heading">More Views</h2>
+                <p class="section-sub">Browse desktop and mobile views of the HelmDeck dashboard.</p>
+                <div class="view-gallery">
+                    <div class="gallery-toggle-wrap">
+                        <div class="gallery-toggle" role="group" aria-label="Screenshot view">
+                            <button type="button" data-gallery-view="desktop" aria-pressed="true">Desktop</button>
+                            <button type="button" data-gallery-view="mobile" aria-pressed="false">Mobile</button>
+                        </div>
+                    </div>
+                    <div class="gallery-grid">
+                        <figure class="gallery-card" data-view="desktop">
+                            <img src="assets/helmdeck-lights-desktop.png"
+                                data-desktop="assets/helmdeck-lights-desktop.png"
+                                data-mobile="assets/helmdeck-lights-mobile.png"
+                                alt="HelmDeck lights desktop view" />
+                            <h3>Lights</h3>
+                        </figure>
+                        <figure class="gallery-card" data-view="desktop">
+                            <img src="assets/helmdeck-pc-desktop.png"
+                                data-desktop="assets/helmdeck-pc-desktop.png"
+                                data-mobile="assets/helmdeck-pc-mobile.png"
+                                alt="HelmDeck PC desktop view" />
+                            <h3>PC</h3>
+                        </figure>
+                        <figure class="gallery-card" data-view="desktop">
+                            <img src="assets/helmdeck-system-desktop.png"
+                                data-desktop="assets/helmdeck-system-desktop.png"
+                                data-mobile="assets/helmdeck-system-mobile.png"
+                                alt="HelmDeck system desktop view" />
+                            <h3>System</h3>
+                        </figure>
+                        <figure class="gallery-card" data-view="desktop">
+                            <img src="assets/helmdeck-system-tactical-desktop.png"
+                                data-desktop="assets/helmdeck-system-tactical-desktop.png"
+                                data-mobile="assets/helmdeck-system-tactical-mobile.png"
+                                alt="HelmDeck tactical system desktop view" />
+                            <h3>Tactical System</h3>
+                        </figure>
+                        <figure class="gallery-card" data-view="desktop">
+                            <img src="assets/helmdeck-tv-desktop.png"
+                                data-desktop="assets/helmdeck-tv-desktop.png"
+                                data-mobile="assets/helmdeck-tv-mobile.png"
+                                alt="HelmDeck TV desktop view" />
+                            <h3>TV</h3>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="pricing" aria-labelledby="pricing-heading">
             <div class="container">
                 <h2 class="section-title" id="pricing-heading">Simple one-time pricing</h2>
@@ -855,11 +989,11 @@
                         <li>Live system telemetry &amp; audio device switcher</li>
                         <li>LG webOS TV integration &amp; customizable launch tiles</li>
                         <li>Minor v1.x updates included</li>
-                        <li>3-day refund policy (<a href="refund.html">read details</a>)</li>
+                        <li>3 calendar days refund policy (<a href="refund.html">read details</a>)</li>
                     </ul>
-                    <!-- TODO: Replace mailto: placeholder with your live Dodo Payments checkout URL -->
+                    <!-- TODO: Replace mailto: placeholder with the live checkout partner URL -->
                     <a id="buy" class="btn btn-primary buy-btn"
-                        href="mailto:support@helmdeck.app?subject=HelmDeck%20v1.0%20License">Purchase via Dodo Payments &mdash; $24.99</a>
+                        href="mailto:support@helmdeck.app?subject=HelmDeck%20v1.0%20License">Purchase via checkout partner &mdash; $24.99</a>
                     <p class="delivery-note">Instant digital delivery via email after checkout. Covered by our
                         <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</p>
                 </div>
@@ -878,7 +1012,7 @@
                     </div>
                     <div class="faq-item">
                         <h3>How is my license delivered?</h3>
-                        <p>Immediately after completing your $24.99 one-time checkout through Dodo Payments, you receive
+                        <p>Immediately after completing your $24.99 one-time checkout through our checkout partner, you receive
                             your <code>HelmDeck.exe</code> download link and license key via email.</p>
                     </div>
                     <div class="faq-item">
@@ -889,7 +1023,7 @@
                     <div class="faq-item">
                         <h3>How do I get support or request a refund?</h3>
                         <p>Email <a href="mailto:support@helmdeck.app">support@helmdeck.app</a> with your order email or
-                            Dodo Payments receipt ID. Eligible purchases are covered by our 3-day <a
+                            checkout partner receipt ID. Eligible purchases are covered by our 3 calendar days <a
                                 href="refund.html">Refund Policy</a>.</p>
                     </div>
                 </div>
@@ -909,6 +1043,26 @@
             </div>
         </div>
     </footer>
+    <script>
+        const galleryButtons = document.querySelectorAll("[data-gallery-view]");
+        const galleryImages = document.querySelectorAll(".gallery-card img");
+
+        galleryButtons.forEach(function (button) {
+            button.addEventListener("click", function () {
+                const view = button.dataset.galleryView;
+
+                galleryButtons.forEach(function (item) {
+                    item.setAttribute("aria-pressed", String(item === button));
+                });
+
+                galleryImages.forEach(function (image) {
+                    image.src = image.dataset[view];
+                    image.alt = image.alt.replace(/ (desktop|mobile) view$/, " " + view + " view");
+                    image.closest(".gallery-card").dataset.view = view;
+                });
+            });
+        });
+    </script>
 </body>
 
 </html>
