@@ -16,24 +16,34 @@
     <meta name="twitter:title" content="HelmDeck — Local-First PC &amp; Smart Home Control Deck" />
     <meta name="twitter:description"
         content="Live PC telemetry, audio switching, smart TV control, and QR LAN pairing for Windows 10/11. $24.99 one-time purchase." />
-    <meta name="theme-color" content="#0b0f17" />
+    <meta name="theme-color" content="#111318" />
     <link rel="icon" type="image/svg+xml"
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f17' stroke='%2338bdf8' stroke-width='2'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%2338bdf8'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%2334d399'/%3E%3Crect x='7' y='17' width='18' height='8' rx='2' fill='%231e293b' stroke='%2338bdf8' stroke-width='1.5'/%3E%3C/svg%3E" />
     <style>
         :root {
-            --bg: #0b0f17;
-            --surface: #121826;
-            --surface-2: #182133;
-            --surface-3: #0e1420;
-            --border: #243047;
-            --border-strong: #334566;
-            --text: #e8eff9;
-            --muted: #9fb0c8;
-            --accent: #38bdf8;
-            --accent-hover: #0ea5e9;
-            --accent-glow: rgba(56, 189, 248, 0.22);
-            --ok: #34d399;
-            --radius: 14px;
+            --md-sys-color-background: #111318;
+            --md-sys-color-surface-container: #1B1E24;
+            --md-sys-color-surface-container-high: #252A33;
+            --md-sys-color-primary: #A8C7FA;
+            --md-sys-color-on-primary: #062E6F;
+            --md-sys-color-secondary-container: #283347;
+            --md-sys-color-on-secondary-container: #D3E3FD;
+            --md-sys-color-on-background: #E3E2E6;
+            --md-sys-color-on-surface-variant: #C4C6D0;
+            --md-sys-color-outline: rgba(255, 255, 255, 0.10);
+            --bg: var(--md-sys-color-background);
+            --surface: var(--md-sys-color-surface-container);
+            --surface-2: var(--md-sys-color-surface-container-high);
+            --surface-3: #16181D;
+            --border: var(--md-sys-color-outline);
+            --border-strong: rgba(168, 199, 250, 0.38);
+            --text: var(--md-sys-color-on-background);
+            --muted: var(--md-sys-color-on-surface-variant);
+            --accent: var(--md-sys-color-primary);
+            --accent-hover: #BCD5FB;
+            --accent-glow: rgba(168, 199, 250, 0.16);
+            --ok: #A8C7FA;
+            --radius: 24px;
             --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
             --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
         }
@@ -56,9 +66,7 @@
 
         body {
             font-family: var(--font);
-            background:
-                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 189, 248, 0.14) 0%, transparent 60%),
-                radial-gradient(circle at top center, #142038 0%, var(--bg) 52%);
+            background: var(--md-sys-color-background);
             color: var(--text);
             line-height: 1.6;
             min-height: 100vh;
@@ -98,8 +106,8 @@
         code {
             font-family: var(--mono);
             font-size: 0.9em;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.22);
+            background: rgba(168, 199, 250, 0.1);
+            border: 1px solid rgba(168, 199, 250, 0.22);
             padding: 1px 6px;
             border-radius: 5px;
             color: #bae6fd;
@@ -110,7 +118,7 @@
             left: -9999px;
             top: 0;
             background: var(--accent);
-            color: #06101c;
+            color: #062E6F;
             font-weight: 700;
             padding: 10px 16px;
             border-radius: 0 0 8px 0;
@@ -131,7 +139,7 @@
 
         header {
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            background: rgba(11, 15, 23, 0.86);
+            background: rgba(17, 19, 24, 0.88);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             position: sticky;
@@ -208,15 +216,22 @@
         }
 
         .nav-cta {
-            color: var(--accent) !important;
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            background: rgba(56, 189, 248, 0.08);
-            padding: 5px 12px;
-            border-radius: 7px;
+            color: var(--md-sys-color-on-primary) !important;
+            background: var(--md-sys-color-primary);
+            padding: 8px 16px;
+            border-radius: 9999px;
         }
 
         .nav-cta:hover {
-            background: rgba(56, 189, 248, 0.16);
+            background: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)), var(--md-sys-color-primary);
+        }
+
+        .nav-cta:active {
+            transform: scale(0.98);
+        }
+
+        .nav-cta:hover {
+            background: rgba(168, 199, 250, 0.16);
         }
 
         .hero {
@@ -276,7 +291,7 @@
             justify-content: center;
             gap: 8px;
             padding: 13px 26px;
-            border-radius: 9px;
+            border-radius: 9999px;
             font-weight: 600;
             font-size: 0.98rem;
             transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
@@ -285,30 +300,32 @@
 
         .btn-primary {
             background: var(--accent);
-            color: #06101c;
-            box-shadow: 0 6px 24px rgba(56, 189, 248, 0.22);
+            color: var(--md-sys-color-on-primary);
+            box-shadow: none;
         }
 
         .btn-primary:hover {
-            background: var(--accent-hover);
+            background: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)), var(--accent-hover);
             text-decoration: none;
-            box-shadow: 0 8px 28px rgba(14, 165, 233, 0.3);
         }
 
         .btn-primary:active {
-            transform: translateY(1px);
+            transform: scale(0.98);
         }
 
         .btn-secondary {
-            background: var(--surface);
-            color: var(--text);
-            border: 1px solid var(--border-strong);
+            background: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+            border: 0;
         }
 
         .btn-secondary:hover {
-            background: var(--surface-2);
-            border-color: var(--accent);
+            background: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)), var(--md-sys-color-secondary-container);
             text-decoration: none;
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.98);
         }
 
         .trust-strip {
@@ -335,9 +352,9 @@
         .mockup-wrap {
             max-width: 920px;
             margin: 46px auto 0;
-            border-radius: 16px;
+            border-radius: 28px;
             padding: 1px;
-            background: linear-gradient(180deg, rgba(56, 189, 248, 0.45) 0%, rgba(36, 48, 71, 0.8) 45%, rgba(36, 48, 71, 0.5) 100%);
+            background: linear-gradient(180deg, rgba(168, 199, 250, 0.45) 0%, rgba(36, 48, 71, 0.8) 45%, rgba(36, 48, 71, 0.5) 100%);
             box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 60px var(--accent-glow);
         }
 
@@ -397,7 +414,7 @@
         }
 
         .card:hover {
-            border-color: rgba(56, 189, 248, 0.58);
+            border-color: rgba(168, 199, 250, 0.58);
             transform: translateY(-2px);
         }
 
@@ -408,9 +425,9 @@
         .grid-3 .card-feature-wide {
             grid-column: span 8;
             background:
-                radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.12), transparent 38%),
+                radial-gradient(circle at 88% 12%, rgba(168, 199, 250, 0.12), transparent 38%),
                 var(--surface);
-            border-color: rgba(56, 189, 248, 0.28);
+            border-color: rgba(168, 199, 250, 0.28);
         }
 
         .grid-3 .card-feature-medium {
@@ -419,23 +436,23 @@
 
         .grid-3 .card-feature-accent {
             background:
-                linear-gradient(135deg, rgba(56, 189, 248, 0.12), transparent 46%),
+                linear-gradient(135deg, rgba(168, 199, 250, 0.12), transparent 46%),
                 var(--surface);
-            border-color: rgba(56, 189, 248, 0.34);
+            border-color: rgba(168, 199, 250, 0.34);
         }
 
         .card-icon {
             width: 38px;
             height: 38px;
             border-radius: 9px;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.25);
+            background: rgba(168, 199, 250, 0.1);
+            border: 1px solid rgba(168, 199, 250, 0.25);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             color: var(--accent);
             margin-bottom: 14px;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 18px rgba(56, 189, 248, 0.08);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 18px rgba(168, 199, 250, 0.08);
         }
 
         .card h3 {
@@ -503,13 +520,13 @@
         .view-tabs button[aria-selected="true"],
         .mode-toggle button[aria-pressed="true"] {
             background: var(--accent);
-            color: #06101c;
+            color: #062E6F;
         }
 
         .showcase-stage {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 18px;
+            border-radius: 28px;
             overflow: hidden;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 70px rgba(0, 0, 0, 0.28);
         }
@@ -536,7 +553,7 @@
             gap: 22px;
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 18px;
+            border-radius: 28px;
             padding: 24px;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 70px rgba(0, 0, 0, 0.28);
         }
@@ -690,10 +707,10 @@
             overflow: hidden;
             background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
             border: 1px solid var(--accent);
-            border-radius: 16px;
+            border-radius: 24px;
             padding: 36px 32px;
             text-align: center;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 48px rgba(0, 0, 0, 0.4), 0 0 40px rgba(56, 189, 248, 0.12);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.28);
         }
 
         .pricing-card::before {
@@ -703,8 +720,7 @@
             left: 12%;
             right: 12%;
             height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.95), transparent);
-            box-shadow: 0 0 14px 2px rgba(56, 189, 248, 0.48);
+            background: linear-gradient(90deg, transparent, rgba(168, 199, 250, 0.72), transparent);
             pointer-events: none;
         }
 
@@ -893,7 +909,7 @@
             left: 50%;
             top: 20px;
             transform: translateX(-50%);
-            background: radial-gradient(ellipse, rgba(56, 189, 248, 0.13), rgba(56, 189, 248, 0.045) 38%, transparent 70%);
+            background: radial-gradient(ellipse, rgba(168, 199, 250, 0.13), rgba(168, 199, 250, 0.045) 38%, transparent 70%);
             filter: blur(18px);
             pointer-events: none;
         }
@@ -907,7 +923,7 @@
             left: 11%;
             bottom: -8%;
             border-radius: 50%;
-            background: radial-gradient(ellipse, rgba(56, 189, 248, 0.24), rgba(56, 189, 248, 0.08) 42%, transparent 72%);
+            background: radial-gradient(ellipse, rgba(168, 199, 250, 0.24), rgba(168, 199, 250, 0.08) 42%, transparent 72%);
             filter: blur(24px);
             pointer-events: none;
         }
@@ -917,7 +933,7 @@
             min-width: 0;
             background: #0e131e;
             border: 1px solid var(--border-strong);
-            border-radius: 16px;
+            border-radius: 28px;
             overflow: hidden;
             box-shadow:
                 inset 0 1px 0 rgba(255, 255, 255, 0.08),
@@ -977,7 +993,7 @@
             min-width: 155px;
             background: #090d14;
             border: 3px solid #2b3852;
-            border-radius: 26px;
+            border-radius: 28px;
             padding: 8px 6px;
             box-shadow:
                 inset 0 1px 0 rgba(255, 255, 255, 0.08),
@@ -1169,10 +1185,10 @@
         <div class="container nav">
             <a class="brand" href="index.html" aria-label="HelmDeck home">
                 <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
-                    <rect width="32" height="32" rx="8" fill="#121826" stroke="#38bdf8" stroke-width="2" />
-                    <rect x="7" y="7" width="8" height="8" rx="2" fill="#38bdf8" />
+                    <rect width="32" height="32" rx="8" fill="#1B1E24" stroke="#A8C7FA" stroke-width="2" />
+                    <rect x="7" y="7" width="8" height="8" rx="2" fill="#A8C7FA" />
                     <rect x="17" y="7" width="8" height="8" rx="2" fill="#34d399" />
-                    <rect x="7" y="17" width="18" height="8" rx="2" fill="#182133" stroke="#38bdf8" stroke-width="1.5" />
+                    <rect x="7" y="17" width="18" height="8" rx="2" fill="#252A33" stroke="#A8C7FA" stroke-width="1.5" />
                 </svg>
                 <span>HelmDeck</span>
             </a>

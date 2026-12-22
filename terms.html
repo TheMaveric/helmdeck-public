@@ -13,18 +13,28 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="HelmDeck" />
     <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#0b0f17" />
+    <meta name="theme-color" content="#111318" />
     <link rel="icon" type="image/svg+xml"
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f17' stroke='%2338bdf8' stroke-width='2'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%2338bdf8'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%2334d399'/%3E%3Crect x='7' y='17' width='18' height='8' rx='2' fill='%231e293b' stroke='%2338bdf8' stroke-width='1.5'/%3E%3C/svg%3E" />
     <style>
         :root {
-            --bg: #0b0f17;
-            --surface: #121826;
-            --border: #243047;
-            --text: #e8eff9;
-            --muted: #9fb0c8;
-            --accent: #38bdf8;
-            --radius: 14px;
+            --md-sys-color-background: #111318;
+            --md-sys-color-surface-container: #1B1E24;
+            --md-sys-color-surface-container-high: #252A33;
+            --md-sys-color-primary: #A8C7FA;
+            --md-sys-color-on-primary: #062E6F;
+            --md-sys-color-secondary-container: #283347;
+            --md-sys-color-on-secondary-container: #D3E3FD;
+            --md-sys-color-on-background: #E3E2E6;
+            --md-sys-color-on-surface-variant: #C4C6D0;
+            --md-sys-color-outline: rgba(255, 255, 255, 0.10);
+            --bg: var(--md-sys-color-background);
+            --surface: var(--md-sys-color-surface-container);
+            --border: var(--md-sys-color-outline);
+            --text: var(--md-sys-color-on-background);
+            --muted: var(--md-sys-color-on-surface-variant);
+            --accent: var(--md-sys-color-primary);
+            --radius: 24px;
             --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
             --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
         }
@@ -68,8 +78,8 @@
         code {
             font-family: var(--mono);
             font-size: 0.9em;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.22);
+            background: rgba(168, 199, 250, 0.1);
+            border: 1px solid rgba(168, 199, 250, 0.22);
             padding: 1px 6px;
             border-radius: 5px;
             color: #bae6fd;
@@ -80,7 +90,7 @@
             left: -9999px;
             top: 0;
             background: var(--accent);
-            color: #06101c;
+            color: #062E6F;
             font-weight: 700;
             padding: 10px 16px;
             border-radius: 0 0 8px 0;
@@ -101,7 +111,7 @@
 
         header {
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            background: rgba(11, 15, 23, 0.88);
+            background: rgba(17, 19, 24, 0.88);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             position: sticky;
@@ -153,11 +163,18 @@
         }
 
         .nav-cta {
-            color: var(--accent) !important;
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            background: rgba(56, 189, 248, 0.08);
-            padding: 5px 12px;
-            border-radius: 7px;
+            color: var(--md-sys-color-on-primary) !important;
+            background: var(--md-sys-color-primary);
+            padding: 8px 16px;
+            border-radius: 9999px;
+        }
+
+        .nav-cta:hover {
+            background: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)), var(--md-sys-color-primary);
+        }
+
+        .nav-cta:active {
+            transform: scale(0.98);
         }
 
         .nav-links a[aria-current="page"] {
@@ -190,6 +207,7 @@
             border: 1px solid var(--border);
             border-radius: var(--radius);
             padding: 36px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
         }
 
         h1 {
@@ -306,10 +324,10 @@
         <div class="container nav">
             <a class="brand" href="index.html" aria-label="HelmDeck home">
                 <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
-                    <rect width="32" height="32" rx="8" fill="#121826" stroke="#38bdf8" stroke-width="2" />
-                    <rect x="7" y="7" width="8" height="8" rx="2" fill="#38bdf8" />
+                    <rect width="32" height="32" rx="8" fill="#1B1E24" stroke="#A8C7FA" stroke-width="2" />
+                    <rect x="7" y="7" width="8" height="8" rx="2" fill="#A8C7FA" />
                     <rect x="17" y="7" width="8" height="8" rx="2" fill="#34d399" />
-                    <rect x="7" y="17" width="18" height="8" rx="2" fill="#182133" stroke="#38bdf8" stroke-width="1.5" />
+                    <rect x="7" y="17" width="18" height="8" rx="2" fill="#252A33" stroke="#A8C7FA" stroke-width="1.5" />
                 </svg>
                 <span>HelmDeck</span>
             </a>
