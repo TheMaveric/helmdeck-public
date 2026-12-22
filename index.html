@@ -427,21 +427,26 @@
             margin: 0 auto;
         }
 
-        .gallery-toggle {
+        .showcase-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .view-tabs,
+        .mode-toggle {
             display: inline-flex;
+            align-items: center;
             gap: 4px;
             padding: 4px;
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 999px;
             background: var(--surface);
-            margin: 0 auto 24px;
         }
 
-        .gallery-toggle-wrap {
-            text-align: center;
-        }
-
-        .gallery-toggle {
+        .view-tabs {
             max-width: 100%;
             overflow-x: auto;
             scroll-snap-type: x proximity;
@@ -450,16 +455,17 @@
             mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
         }
 
-        .gallery-toggle::-webkit-scrollbar {
+        .view-tabs::-webkit-scrollbar {
             display: none;
         }
 
-        .gallery-toggle button {
+        .view-tabs button,
+        .mode-toggle button {
             border: 0;
-            border-radius: 7px;
+            border-radius: 999px;
             background: transparent;
             color: var(--muted);
-            padding: 7px 14px;
+            padding: 8px 13px;
             font: inherit;
             font-weight: 650;
             cursor: pointer;
@@ -467,58 +473,60 @@
             flex: 0 0 auto;
         }
 
-        .gallery-toggle button[aria-pressed="true"] {
+        .view-tabs button[aria-selected="true"],
+        .mode-toggle button[aria-pressed="true"] {
             background: var(--accent);
             color: #06101c;
         }
 
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
-        }
-
-        .gallery-card {
+        .showcase-stage {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: var(--radius);
+            border-radius: 18px;
             overflow: hidden;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 70px rgba(0, 0, 0, 0.28);
         }
 
-        .gallery-card:last-child {
-            grid-column: 1 / -1;
-            max-width: calc(50% - 9px);
-            width: 100%;
-            justify-self: center;
-        }
-
-        .gallery-card img {
-            display: block;
+        .showcase-frame {
+            position: relative;
+            display: grid;
+            place-items: center;
             width: 100%;
             aspect-ratio: 16 / 10;
-            object-fit: cover;
+            min-height: 0;
             background: var(--surface-3);
+            overflow: hidden;
+        }
+
+        .showcase-stage[data-mode="mobile"] .showcase-frame {
+            aspect-ratio: 16 / 10;
+        }
+
+        .showcase-preview {
+            display: block;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
             cursor: zoom-in;
         }
 
-        .gallery-card[data-view="mobile"] img {
-            aspect-ratio: 10 / 8;
-            object-fit: contain;
+        .showcase-stage[data-mode="desktop"] .showcase-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
-        .gallery-card h3 {
-            padding: 12px 14px 14px;
-            font-size: 0.96rem;
+        .showcase-caption {
+            margin: 0;
+            padding: 13px 18px 15px;
+            color: var(--muted);
+            font-size: 0.9rem;
+            text-align: center;
         }
 
-        .image-shell {
-            position: relative;
-            overflow: hidden;
-            background: var(--surface-3);
-        }
-
-        .image-shell::before {
+        .showcase-frame.image-shell::before {
             content: "";
             position: absolute;
             inset: 0;
@@ -529,16 +537,12 @@
             animation: image-shimmer 1.35s infinite;
         }
 
-        .image-shell.is-loaded::before {
+        .showcase-frame.image-shell.is-loaded::before {
             display: none;
         }
 
         @keyframes image-shimmer {
             to { transform: translateX(100%); }
-        }
-
-        [role="button"][data-lightbox-index] {
-            cursor: zoom-in;
         }
 
         .desktop-image-shell {
@@ -937,13 +941,22 @@
                 scroll-margin-top: 104px;
             }
 
-            .gallery-grid {
-                grid-template-columns: 1fr;
+            .showcase-controls {
+                align-items: stretch;
+                flex-direction: column;
             }
 
-            .gallery-card:last-child {
-                grid-column: auto;
-                max-width: none;
+            .view-tabs {
+                width: 100%;
+            }
+
+            .mode-toggle {
+                align-self: center;
+            }
+
+            .showcase-frame,
+            .showcase-stage[data-mode="mobile"] .showcase-frame {
+                aspect-ratio: 4 / 3;
             }
         }
 
@@ -1001,7 +1014,7 @@
                 padding-inline: 14px;
             }
 
-            .gallery-toggle {
+            .view-tabs {
                 width: 100%;
                 justify-content: center;
             }
@@ -1169,64 +1182,29 @@
                 <h2 class="section-title" id="more-views-heading">More Views</h2>
                 <p class="section-sub">Browse desktop and mobile views of the HelmDeck dashboard.</p>
                 <div class="view-gallery">
-                    <div class="gallery-toggle-wrap">
-                        <div class="gallery-toggle" role="group" aria-label="Screenshot view">
+                    <div class="showcase-controls">
+                        <div class="view-tabs" role="tablist" aria-label="Dashboard view">
+                            <button type="button" role="tab" data-view-tab="lights" aria-selected="true">Lights</button>
+                            <button type="button" role="tab" data-view-tab="pc" aria-selected="false">PC</button>
+                            <button type="button" role="tab" data-view-tab="system" aria-selected="false">System</button>
+                            <button type="button" role="tab" data-view-tab="tactical" aria-selected="false">Tactical System</button>
+                            <button type="button" role="tab" data-view-tab="tv" aria-selected="false">TV</button>
+                        </div>
+                        <div class="mode-toggle" role="group" aria-label="Screenshot device mode">
                             <button type="button" data-gallery-view="desktop" aria-pressed="true">Desktop</button>
                             <button type="button" data-gallery-view="mobile" aria-pressed="false">Mobile</button>
                         </div>
                     </div>
-                    <div class="gallery-grid">
-                        <figure class="gallery-card" data-view="desktop">
-                            <div class="image-shell">
-                                <img src="assets/helmdeck-lights-desktop.png" decoding="async"
-                                    data-desktop="assets/helmdeck-lights-desktop.png"
-                                    data-mobile="assets/helmdeck-lights-mobile.png"
-                                    data-lightbox-base="0" tabindex="0" role="button"
-                                    alt="HelmDeck lights desktop view" />
-                            </div>
-                            <h3>Lights</h3>
-                        </figure>
-                        <figure class="gallery-card" data-view="desktop">
-                            <div class="image-shell">
-                                <img src="assets/helmdeck-pc-desktop.png" decoding="async"
-                                    data-desktop="assets/helmdeck-pc-desktop.png"
-                                    data-mobile="assets/helmdeck-pc-mobile.png"
-                                    data-lightbox-base="1" tabindex="0" role="button"
-                                    alt="HelmDeck PC desktop view" />
-                            </div>
-                            <h3>PC</h3>
-                        </figure>
-                        <figure class="gallery-card" data-view="desktop">
-                            <div class="image-shell">
-                                <img src="assets/helmdeck-system-desktop.png" decoding="async"
-                                    data-desktop="assets/helmdeck-system-desktop.png"
-                                    data-mobile="assets/helmdeck-system-mobile.png"
-                                    data-lightbox-base="2" tabindex="0" role="button"
-                                    alt="HelmDeck system desktop view" />
-                            </div>
-                            <h3>System</h3>
-                        </figure>
-                        <figure class="gallery-card" data-view="desktop">
-                            <div class="image-shell">
-                                <img src="assets/helmdeck-system-tactical-desktop.png" decoding="async"
-                                    data-desktop="assets/helmdeck-system-tactical-desktop.png"
-                                    data-mobile="assets/helmdeck-system-tactical-mobile.png"
-                                    data-lightbox-base="3" tabindex="0" role="button"
-                                    alt="HelmDeck tactical system desktop view" />
-                            </div>
-                            <h3>Tactical System</h3>
-                        </figure>
-                        <figure class="gallery-card" data-view="desktop">
-                            <div class="image-shell">
-                                <img src="assets/helmdeck-tv-desktop.png" decoding="async"
-                                    data-desktop="assets/helmdeck-tv-desktop.png"
-                                    data-mobile="assets/helmdeck-tv-mobile.png"
-                                    data-lightbox-base="4" tabindex="0" role="button"
-                                    alt="HelmDeck TV desktop view" />
-                            </div>
-                            <h3>TV</h3>
-                        </figure>
-                    </div>
+                    <figure class="showcase-stage" data-mode="desktop">
+                        <div class="showcase-frame image-shell">
+                            <img id="showcase-preview" class="showcase-preview"
+                                src="assets/helmdeck-lights-desktop.png" decoding="async"
+                                tabindex="0" role="button"
+                                alt="HelmDeck lights desktop view" />
+                        </div>
+                        <figcaption id="showcase-caption" class="showcase-caption"
+                            aria-live="polite">Controls local lights and ambient scenes from the desktop deck.</figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
@@ -1309,7 +1287,11 @@
     </div>
     <script>
         const galleryButtons = document.querySelectorAll("[data-gallery-view]");
-        const galleryImages = document.querySelectorAll(".gallery-card img");
+        const viewTabs = document.querySelectorAll("[data-view-tab]");
+        const showcaseStage = document.querySelector(".showcase-stage");
+        const showcasePreview = document.querySelector("#showcase-preview");
+        const showcaseFrame = document.querySelector(".showcase-frame");
+        const showcaseCaption = document.querySelector("#showcase-caption");
         const lightbox = document.querySelector(".lightbox");
         const lightboxImage = document.querySelector(".lightbox-image");
         const lightboxCaption = document.querySelector(".lightbox-caption");
@@ -1317,22 +1299,40 @@
         const lightboxPrev = document.querySelector(".lightbox-prev");
         const lightboxNext = document.querySelector(".lightbox-next");
 
-        const lightboxItems = [
-            { src: "assets/helmdeck-lights-desktop.png", label: "Lights — Desktop" },
-            { src: "assets/helmdeck-pc-desktop.png", label: "PC — Desktop" },
-            { src: "assets/helmdeck-system-desktop.png", label: "System — Desktop" },
-            { src: "assets/helmdeck-system-tactical-desktop.png", label: "Tactical System — Desktop" },
-            { src: "assets/helmdeck-tv-desktop.png", label: "TV — Desktop" },
-            { src: "assets/helmdeck-lights-mobile.png", label: "Lights — Mobile" },
-            { src: "assets/helmdeck-pc-mobile.png", label: "PC — Mobile" },
-            { src: "assets/helmdeck-system-mobile.png", label: "System — Mobile" },
-            { src: "assets/helmdeck-system-tactical-mobile.png", label: "Tactical System — Mobile" },
-            { src: "assets/helmdeck-tv-mobile.png", label: "TV — Mobile" },
-            { src: "assets/helmdeck-desktop.png", label: "Hero — Desktop" },
-            { src: "assets/helmdeck-mobile.png", label: "Hero — Mobile" }
+        const showcaseItems = [
+            { key: "lights", label: "Lights", desktop: "assets/helmdeck-lights-desktop.png", mobile: "assets/helmdeck-lights-mobile.png", caption: "Controls local lights and ambient scenes from the desktop deck." },
+            { key: "pc", label: "PC", desktop: "assets/helmdeck-pc-desktop.png", mobile: "assets/helmdeck-pc-mobile.png", caption: "Launches PC tools and shortcuts while keeping hardware controls close." },
+            { key: "system", label: "System", desktop: "assets/helmdeck-system-desktop.png", mobile: "assets/helmdeck-system-mobile.png", caption: "Shows live system telemetry and performance status at a glance." },
+            { key: "tactical", label: "Tactical System", desktop: "assets/helmdeck-system-tactical-desktop.png", mobile: "assets/helmdeck-system-tactical-mobile.png", caption: "Combines system telemetry and control tiles in a tactical layout." },
+            { key: "tv", label: "TV", desktop: "assets/helmdeck-tv-desktop.png", mobile: "assets/helmdeck-tv-mobile.png", caption: "Controls supported TVs and media playback over the local network." }
         ];
+        const lightboxItems = showcaseItems.flatMap(function (item) {
+            return [
+                { src: item.desktop, label: item.label + " — Desktop" },
+                { src: item.mobile, label: item.label + " — Mobile" }
+            ];
+        });
+        let selectedView = "lights";
+        let selectedMode = "desktop";
         let lightboxIndex = 0;
         let lightboxReturnTarget = null;
+
+        showcaseItems.forEach(function (item) {
+            [item.desktop, item.mobile].forEach(function (src) {
+                const image = new Image();
+                image.decoding = "async";
+                image.src = src;
+            });
+        });
+
+        function updateShowcase() {
+            const item = showcaseItems.find(function (entry) { return entry.key === selectedView; });
+            showcaseFrame.classList.remove("is-loaded");
+            showcasePreview.src = item[selectedMode];
+            showcasePreview.alt = "HelmDeck " + item.label + " " + selectedMode + " view";
+            showcaseCaption.textContent = item.caption;
+            showcaseStage.dataset.mode = selectedMode;
+        }
 
         function markImageLoaded(image) {
             const shell = image.closest(".image-shell");
@@ -1368,22 +1368,18 @@
             if (lightboxReturnTarget) lightboxReturnTarget.focus();
         }
 
-        document.querySelectorAll("[data-lightbox-index], [data-lightbox-base]").forEach(function (image) {
-            function activate() {
-                if (image.dataset.lightboxIndex !== undefined) {
-                    openLightbox(Number(image.dataset.lightboxIndex));
-                } else {
-                    const base = Number(image.dataset.lightboxBase);
-                    openLightbox(image.closest(".gallery-card").dataset.view === "mobile" ? base + 5 : base);
-                }
+        function activateShowcase() {
+            const item = showcaseItems.find(function (entry) { return entry.key === selectedView; });
+            const itemIndex = showcaseItems.indexOf(item);
+            openLightbox(itemIndex * 2 + (selectedMode === "mobile" ? 1 : 0));
+        }
+
+        showcasePreview.addEventListener("click", activateShowcase);
+        showcasePreview.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                activateShowcase();
             }
-            image.addEventListener("click", activate);
-            image.addEventListener("keydown", function (event) {
-                if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    activate();
-                }
-            });
         });
 
         lightboxClose.addEventListener("click", closeLightbox);
@@ -1399,21 +1395,23 @@
             if (event.key === "ArrowRight") showLightboxItem(lightboxIndex + 1);
         });
 
+        viewTabs.forEach(function (button) {
+            button.addEventListener("click", function () {
+                selectedView = button.dataset.viewTab;
+                viewTabs.forEach(function (item) {
+                    item.setAttribute("aria-selected", String(item === button));
+                });
+                updateShowcase();
+            });
+        });
+
         galleryButtons.forEach(function (button) {
             button.addEventListener("click", function () {
-                const view = button.dataset.galleryView;
-
+                selectedMode = button.dataset.galleryView;
                 galleryButtons.forEach(function (item) {
                     item.setAttribute("aria-pressed", String(item === button));
                 });
-
-                galleryImages.forEach(function (image) {
-                    image.src = image.dataset[view];
-                    image.alt = image.alt.replace(/ (desktop|mobile) view$/, " " + view + " view");
-                    image.closest(".gallery-card").dataset.view = view;
-                    const shell = image.closest(".image-shell");
-                    if (shell) shell.classList.remove("is-loaded");
-                });
+                updateShowcase();
             });
         });
     </script>
