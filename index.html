@@ -2,1543 +2,1314 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HelmDeck — Local-First PC &amp; Smart Home Control Deck ($24.99)</title>
-    <meta name="description"
-        content="HelmDeck is a local-first Windows desktop control deck for live PC telemetry, audio switching, smart TV control, and LAN pairing. $24.99 one-time purchase with instant digital delivery (HelmDeck.exe + license key via email)." />
-    <meta property="og:title" content="HelmDeck — Local-First PC &amp; Smart Home Control Deck" />
-    <meta property="og:description"
-        content="Control your Windows PC telemetry, audio outputs, apps, and LG webOS TV over local Wi-Fi. $24.99 one-time purchase—no cloud, no subscription." />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="HelmDeck" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="HelmDeck — Local-First PC &amp; Smart Home Control Deck" />
-    <meta name="twitter:description"
-        content="Live PC telemetry, audio switching, smart TV control, and QR LAN pairing for Windows 10/11. $24.99 one-time purchase." />
-    <meta name="theme-color" content="#111318" />
-    <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f17' stroke='%2338bdf8' stroke-width='2'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%2338bdf8'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%2334d399'/%3E%3Crect x='7' y='17' width='18' height='8' rx='2' fill='%231e293b' stroke='%2338bdf8' stroke-width='1.5'/%3E%3C/svg%3E" />
-    <style>
-        :root {
-            --md-sys-color-background: #111318;
-            --md-sys-color-surface-container: #1B1E24;
-            --md-sys-color-surface-container-high: #252A33;
-            --md-sys-color-primary: #A8C7FA;
-            --md-sys-color-on-primary: #062E6F;
-            --md-sys-color-secondary-container: #283347;
-            --md-sys-color-on-secondary-container: #D3E3FD;
-            --md-sys-color-on-background: #E3E2E6;
-            --md-sys-color-on-surface-variant: #C4C6D0;
-            --md-sys-color-outline: rgba(255, 255, 255, 0.10);
-            --bg: var(--md-sys-color-background);
-            --surface: var(--md-sys-color-surface-container);
-            --surface-2: var(--md-sys-color-surface-container-high);
-            --surface-3: #16181D;
-            --border: var(--md-sys-color-outline);
-            --border-strong: rgba(168, 199, 250, 0.38);
-            --text: var(--md-sys-color-on-background);
-            --muted: var(--md-sys-color-on-surface-variant);
-            --accent: var(--md-sys-color-primary);
-            --accent-hover: #BCD5FB;
-            --accent-glow: rgba(168, 199, 250, 0.16);
-            --ok: #A8C7FA;
-            --radius: 24px;
-            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-            --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-        }
-
-        body {
-            font-family: var(--font);
-            background: var(--md-sys-color-background);
-            color: var(--text);
-            line-height: 1.6;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: 50;
-            pointer-events: none;
-            opacity: 0.03;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E");
-        }
-
-        a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        a:focus-visible,
-        button:focus-visible,
-        summary:focus-visible,
-        [role="button"]:focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 3px;
-            border-radius: 6px;
-        }
-
-        code {
-            font-family: var(--mono);
-            font-size: 0.9em;
-            background: rgba(168, 199, 250, 0.1);
-            border: 1px solid rgba(168, 199, 250, 0.22);
-            padding: 1px 6px;
-            border-radius: 5px;
-            color: #bae6fd;
-        }
-
-        .skip-link {
-            position: absolute;
-            left: -9999px;
-            top: 0;
-            background: var(--accent);
-            color: #062E6F;
-            font-weight: 700;
-            padding: 10px 16px;
-            border-radius: 0 0 8px 0;
-            z-index: 100;
-        }
-
-        .skip-link:focus {
-            left: 0;
-            text-decoration: none;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1060px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        header {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            background: rgba(17, 19, 24, 0.88);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            position: sticky;
-            top: 0;
-            z-index: 20;
-        }
-
-        .nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            min-height: 64px;
-            gap: 16px;
-            padding: 10px 0;
-        }
-
-        .brand {
-            font-weight: 700;
-            font-size: 1.12rem;
-            letter-spacing: 0.01em;
-            color: var(--text);
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            flex-shrink: 0;
-        }
-
-        .brand:hover {
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            font-size: 0.92rem;
-            flex-wrap: wrap;
-        }
-
-        .nav-links a {
-            color: var(--muted);
-            font-weight: 500;
-            transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1);
-            white-space: nowrap;
-        }
-
-        .btn,
-        .gallery-toggle button,
-        .lightbox-close,
-        .lightbox-nav {
-            transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-                background 180ms cubic-bezier(0.22, 1, 0.36, 1),
-                border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-                box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .btn:active,
-        .gallery-toggle button:active,
-        .lightbox-close:active,
-        .lightbox-nav:active {
-            transform: scale(0.98);
-        }
-
-        .price,
-        .trust-strip,
-        .nav-cta {
-            font-variant-numeric: tabular-nums;
-        }
-
-        .nav-links a:hover,
-        .nav-links a[aria-current="page"] {
-            color: var(--text);
-            text-decoration: none;
-        }
-
-        .nav-cta {
-            color: var(--md-sys-color-on-primary) !important;
-            background: var(--md-sys-color-primary);
-            padding: 8px 16px;
-            border-radius: 9999px;
-        }
-
-        .nav-cta:hover {
-            background: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)), var(--md-sys-color-primary);
-        }
-
-        .nav-cta:active {
-            transform: scale(0.98);
-        }
-
-        .nav-cta:hover {
-            background: rgba(168, 199, 250, 0.16);
-        }
-
-        .hero {
-            text-align: center;
-            padding: 72px 0 44px;
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--ok);
-            background: rgba(52, 211, 153, 0.1);
-            border: 1px solid rgba(52, 211, 153, 0.32);
-            padding: 5px 14px;
-            border-radius: 999px;
-            margin-bottom: 22px;
-        }
-
-        .badge-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--ok);
-            box-shadow: 0 0 8px var(--ok);
-        }
-
-        h1 {
-            font-size: clamp(2.05rem, 5vw, 3.35rem);
-            line-height: 1.13;
-            letter-spacing: -0.025em;
-            max-width: 820px;
-            margin: 0 auto 18px;
-            font-weight: 800;
-        }
-
-        .subtitle {
-            max-width: 660px;
-            margin: 0 auto 30px;
-            color: var(--muted);
-            font-size: 1.08rem;
-            line-height: 1.65;
-        }
-
-        .cta-row {
-            display: flex;
-            gap: 14px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 13px 26px;
-            border-radius: 9999px;
-            font-weight: 600;
-            font-size: 0.98rem;
-            transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background: var(--accent);
-            color: var(--md-sys-color-on-primary);
-            box-shadow: none;
-        }
-
-        .btn-primary:hover {
-            background: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)), var(--accent-hover);
-            text-decoration: none;
-        }
-
-        .btn-primary:active {
-            transform: scale(0.98);
-        }
-
-        .btn-secondary {
-            background: var(--md-sys-color-secondary-container);
-            color: var(--md-sys-color-on-secondary-container);
-            border: 0;
-        }
-
-        .btn-secondary:hover {
-            background: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)), var(--md-sys-color-secondary-container);
-            text-decoration: none;
-        }
-
-        .btn-secondary:active {
-            transform: scale(0.98);
-        }
-
-        .trust-strip {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px 24px;
-            margin: 24px auto 0;
-            font-size: 0.86rem;
-            color: var(--muted);
-        }
-
-        .trust-strip span {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .trust-strip .check {
-            color: var(--ok);
-            font-weight: 700;
-        }
-
-        .mockup-wrap {
-            max-width: 920px;
-            margin: 46px auto 0;
-            border-radius: 28px;
-            padding: 1px;
-            background: linear-gradient(180deg, rgba(168, 199, 250, 0.45) 0%, rgba(36, 48, 71, 0.8) 45%, rgba(36, 48, 71, 0.5) 100%);
-            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 60px var(--accent-glow);
-        }
-
-        .mockup-inner {
-            border-radius: 15px;
-            overflow: hidden;
-            background: var(--surface-3);
-        }
-
-        .mockup-svg {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-
-        .mockup-caption {
-            margin-top: 12px;
-            font-size: 0.82rem;
-            color: var(--muted);
-        }
-
-        section {
-            padding: 64px 0;
-            scroll-margin-top: 76px;
-        }
-
-        .section-title {
-            font-size: clamp(1.45rem, 3vw, 1.85rem);
-            letter-spacing: -0.015em;
-            margin-bottom: 10px;
-            text-align: center;
-            font-weight: 700;
-        }
-
-        .section-sub {
-            color: var(--muted);
-            text-align: center;
-            max-width: 620px;
-            margin: 0 auto 38px;
-            font-size: 0.99rem;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(12, minmax(0, 1fr));
-            grid-auto-flow: dense;
-            gap: 18px;
-        }
-
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 24px;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-            transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .card:hover {
-            border-color: rgba(168, 199, 250, 0.58);
-            transform: translateY(-2px);
-        }
-
-        .grid-3 .card {
-            grid-column: span 4;
-        }
-
-        .grid-3 .card-feature-wide {
-            grid-column: span 8;
-            background:
-                radial-gradient(circle at 88% 12%, rgba(168, 199, 250, 0.12), transparent 38%),
-                var(--surface);
-            border-color: rgba(168, 199, 250, 0.28);
-        }
-
-        .grid-3 .card-feature-medium {
-            grid-column: span 6;
-        }
-
-        .grid-3 .card-feature-accent {
-            background:
-                linear-gradient(135deg, rgba(168, 199, 250, 0.12), transparent 46%),
-                var(--surface);
-            border-color: rgba(168, 199, 250, 0.34);
-        }
-
-        .card-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 9px;
-            background: rgba(168, 199, 250, 0.1);
-            border: 1px solid rgba(168, 199, 250, 0.25);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent);
-            margin-bottom: 14px;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 18px rgba(168, 199, 250, 0.08);
-        }
-
-        .card h3 {
-            font-size: 1.07rem;
-            margin-bottom: 8px;
-            font-weight: 650;
-        }
-
-        .card p {
-            color: var(--muted);
-            font-size: 0.94rem;
-        }
-
-        .view-gallery {
-            max-width: 980px;
-            margin: 0 auto;
-        }
-
-        .showcase-controls {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            margin-bottom: 18px;
-        }
-
-        .view-tabs,
-        .mode-toggle {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 4px;
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            background: var(--surface);
-        }
-
-        .view-tabs {
-            max-width: 100%;
-            overflow-x: auto;
-            scroll-snap-type: x proximity;
-            scrollbar-width: none;
-            -webkit-mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
-            mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
-        }
-
-        .view-tabs::-webkit-scrollbar {
-            display: none;
-        }
-
-        .view-tabs button,
-        .mode-toggle button {
-            border: 0;
-            border-radius: 999px;
-            background: transparent;
-            color: var(--muted);
-            padding: 8px 13px;
-            font: inherit;
-            font-weight: 650;
-            cursor: pointer;
-            scroll-snap-align: center;
-            flex: 0 0 auto;
-        }
-
-        .view-tabs button[aria-selected="true"],
-        .mode-toggle button[aria-pressed="true"] {
-            background: var(--accent);
-            color: #062E6F;
-        }
-
-        .showcase-stage {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 28px;
-            overflow: hidden;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 70px rgba(0, 0, 0, 0.28);
-        }
-
-        .showcase-frame {
-            position: relative;
-            display: grid;
-            place-items: center;
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            min-height: 0;
-            background: var(--surface-3);
-            overflow: hidden;
-        }
-
-        .showcase-stage[data-mode="mobile"] .showcase-frame {
-            height: min(680px, 78vh);
-            aspect-ratio: auto;
-        }
-
-        .showcase-preview {
-            display: block;
-            max-width: 100%;
-            max-height: 100%;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            cursor: zoom-in;
-        }
-
-        .showcase-stage[data-mode="mobile"] .showcase-preview {
-            width: 100%;
-            max-width: 300px;
-            height: auto;
-            max-height: 100%;
-            border: 1px solid var(--border-strong);
-            border-radius: 24px;
-            background: #090d14;
-        }
-
-        .showcase-stage[data-mode="desktop"] .showcase-preview {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .showcase-caption {
-            margin: 0;
-            padding: 13px 18px 15px;
-            color: var(--muted);
-            font-size: 0.9rem;
-            text-align: center;
-        }
-
-        .showcase-frame.image-shell::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            pointer-events: none;
-            background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.07) 48%, transparent 76%);
-            transform: translateX(-100%);
-            animation: image-shimmer 1.35s infinite;
-        }
-
-        .showcase-frame.image-shell.is-loaded::before {
-            display: none;
-        }
-
-        @keyframes image-shimmer {
-            to { transform: translateX(100%); }
-        }
-
-        .desktop-image-shell {
-            aspect-ratio: 16 / 10;
-        }
-
-        .phone-image-shell {
-            aspect-ratio: 390 / 844;
-        }
-
-        .lightbox {
-            position: fixed;
-            inset: 0;
-            z-index: 200;
-            display: grid;
-            place-items: center;
-            padding: 52px 72px;
-            background: rgba(3, 7, 12, 0.92);
-            backdrop-filter: blur(12px);
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 220ms;
-        }
-
-        .lightbox.is-open {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .lightbox-image {
-            max-width: 100%;
-            max-height: calc(100vh - 104px);
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            border-radius: 10px;
-            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
-        }
-
-        .lightbox-close,
-        .lightbox-nav {
-            position: absolute;
-            border: 1px solid var(--border-strong);
-            background: rgba(18, 24, 38, 0.92);
-            color: var(--text);
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            font-size: 1.25rem;
-            cursor: pointer;
-        }
-
-        .lightbox-close { top: 18px; right: 18px; }
-        .lightbox-prev { left: 18px; top: 50%; transform: translateY(-50%); }
-        .lightbox-next { right: 18px; top: 50%; transform: translateY(-50%); }
-
-        .lightbox-caption {
-            position: absolute;
-            bottom: 14px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: var(--muted);
-            font-size: 0.84rem;
-            text-align: center;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-
-        .pricing-card {
-            max-width: 480px;
-            margin: 0 auto;
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
-            border: 1px solid var(--accent);
-            border-radius: 24px;
-            padding: 36px 32px;
-            text-align: center;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.28);
-        }
-
-        .pricing-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 12%;
-            right: 12%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(168, 199, 250, 0.72), transparent);
-            pointer-events: none;
-        }
-
-        .pricing-eyebrow {
-            display: inline-block;
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--accent);
-            margin-bottom: 8px;
-        }
-
-        .price {
-            font-size: 3rem;
-            line-height: 1.1;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            margin: 12px 0 6px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .price-currency {
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: var(--muted);
-            vertical-align: middle;
-            margin-left: 4px;
-        }
-
-        .price-note {
-            color: var(--muted);
-            font-size: 0.92rem;
-            margin-bottom: 24px;
-        }
-
-        .feature-list {
-            list-style: none;
-            text-align: left;
-            margin-bottom: 26px;
-        }
-
-        .feature-list li {
-            padding: 8px 0;
-            border-bottom: 1px solid rgba(36, 48, 71, 0.7);
-            font-size: 0.94rem;
-            color: var(--text);
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-        }
-
-        .feature-list li:last-child {
-            border-bottom: none;
-        }
-
-        .feature-list li::before {
-            content: "✓";
-            color: var(--ok);
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-
-        .buy-btn {
-            width: 100%;
-        }
-
-        .buy-btn:active {
-            transform: scale(0.98);
-        }
-
-        .delivery-note {
-            margin-top: 14px;
-            font-size: 0.83rem;
-            color: var(--muted);
-        }
-
-        .faq-list {
-            max-width: 780px;
-            margin: 0 auto;
-        }
-
-        .faq-item {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            margin-bottom: 12px;
-            overflow: hidden;
-            transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .faq-item:hover,
-        .faq-item[open] {
-            border-color: var(--border-strong);
-            background: var(--surface-2);
-        }
-
-        .faq-item summary {
-            position: relative;
-            list-style: none;
-            cursor: pointer;
-            padding: 20px 52px 20px 22px;
-            font-size: 1.01rem;
-            font-weight: 650;
-        }
-
-        .faq-item summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .faq-item summary::after {
-            content: "+";
-            position: absolute;
-            right: 22px;
-            top: 50%;
-            transform: translateY(-50%) rotate(0deg);
-            color: var(--accent);
-            font-size: 1.35rem;
-            line-height: 1;
-            transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .faq-item[open] summary::after {
-            transform: translateY(-50%) rotate(45deg);
-        }
-
-        .faq-answer {
-            padding: 0 22px 20px;
-            color: var(--muted);
-            font-size: 0.94rem;
-        }
-
-        footer {
-            margin-top: auto;
-            border-top: 1px solid var(--border);
-            background: rgba(11, 15, 23, 0.65);
-            padding: 28px 0;
-            font-size: 0.88rem;
-            color: var(--muted);
-        }
-
-        .footer-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 14px;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: var(--muted);
-        }
-
-        .footer-links a:hover {
-            color: var(--text);
-        }
-
-        .hero-showcase {
-            position: relative;
-            max-width: 1020px;
-            margin: 44px auto 0;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            gap: 20px;
-            padding: 0 4px;
-        }
-
-        .hero .container {
-            position: relative;
-            isolation: isolate;
-        }
-
-        .hero .container::before {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            width: min(760px, 92%);
-            height: 520px;
-            left: 50%;
-            top: 20px;
-            transform: translateX(-50%);
-            background: radial-gradient(ellipse, rgba(168, 199, 250, 0.13), rgba(168, 199, 250, 0.045) 38%, transparent 70%);
-            filter: blur(18px);
-            pointer-events: none;
-        }
-
-        .hero-showcase::before {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            width: 78%;
-            height: 72%;
-            left: 11%;
-            bottom: -8%;
-            border-radius: 50%;
-            background: radial-gradient(ellipse, rgba(168, 199, 250, 0.24), rgba(168, 199, 250, 0.08) 42%, transparent 72%);
-            filter: blur(24px);
-            pointer-events: none;
-        }
-
-        .desktop-frame {
-            flex: 1 1 78%;
-            min-width: 0;
-            background: #0e131e;
-            border: 1px solid var(--border-strong);
-            border-radius: 28px;
-            overflow: hidden;
-            box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.08),
-                0 22px 44px rgba(0, 0, 0, 0.52),
-                0 48px 90px rgba(0, 0, 0, 0.42),
-                0 0 0 1px rgba(255, 255, 255, 0.04) inset;
-            transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .desktop-frame:hover,
-        .phone-frame:hover {
-            transform: translateY(-5px);
-        }
-
-        .desktop-frame-bar {
-            height: 30px;
-            background: #141b29;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 0 12px;
-        }
-
-        .frame-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: #334566;
-        }
-
-        .frame-dot.red { background: #ef4444; opacity: 0.85; }
-        .frame-dot.amber { background: #f59e0b; opacity: 0.85; }
-        .frame-dot.green { background: #22c55e; opacity: 0.85; }
-
-        .frame-url {
-            margin-left: 10px;
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            color: var(--muted);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .desktop-frame img {
-            display: block;
-            width: 100%;
-            height: auto;
-            aspect-ratio: 16 / 10;
-            object-fit: contain;
-        }
-
-        .phone-frame {
-            flex: 0 0 21%;
-            max-width: 215px;
-            min-width: 155px;
-            background: #090d14;
-            border: 3px solid #2b3852;
-            border-radius: 28px;
-            padding: 8px 6px;
-            box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.08),
-                0 24px 50px rgba(0, 0, 0, 0.58),
-                0 52px 96px rgba(0, 0, 0, 0.38),
-                0 0 0 1px rgba(255, 255, 255, 0.05) inset;
-            transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .phone-notch {
-            width: 44px;
-            height: 5px;
-            border-radius: 999px;
-            background: #222d42;
-            margin: 0 auto 7px;
-        }
-
-        .phone-frame img {
-            display: block;
-            width: 100%;
-            height: auto;
-            aspect-ratio: 390 / 844;
-            object-fit: contain;
-            border-radius: 18px;
-        }
-
-        @media (max-width: 780px) {
-            .hero-showcase {
-                flex-direction: column;
-                align-items: center;
-                gap: 24px;
-            }
-            .desktop-frame {
-                width: 100%;
-            }
-            .phone-frame {
-                width: 220px;
-                max-width: 72vw;
-            }
-        }
-
-        @media (max-width: 680px) {
-            .container {
-                padding: 0 16px;
-            }
-
-            .nav {
-                flex-direction: column;
-                align-items: center;
-                gap: 10px;
-                padding: 12px 0;
-            }
-
-            .nav-links {
-                justify-content: center;
-                gap: 10px 14px;
-                font-size: 0.84rem;
-            }
-
-            .hero {
-                padding: 46px 0 32px;
-            }
-
-            .mockup-wrap {
-                margin-top: 32px;
-            }
-
-            section {
-                padding: 44px 0;
-                scroll-margin-top: 104px;
-            }
-
-            .showcase-controls {
-                align-items: stretch;
-                flex-direction: column;
-            }
-
-            .view-tabs {
-                width: 100%;
-            }
-
-            .mode-toggle {
-                align-self: center;
-            }
-
-            .showcase-frame,
-            .showcase-stage[data-mode="mobile"] .showcase-frame {
-                aspect-ratio: 4 / 3;
-            }
-
-            .grid-3 {
-                grid-template-columns: 1fr;
-            }
-
-            .grid-3 .card,
-            .grid-3 .card-feature-wide,
-            .grid-3 .card-feature-medium {
-                grid-column: 1;
-            }
-        }
-
-        @media (min-width: 681px) and (max-width: 767px) {
-            .grid-3 {
-                grid-template-columns: 1fr;
-            }
-
-            .grid-3 .card,
-            .grid-3 .card-feature-wide,
-            .grid-3 .card-feature-medium {
-                grid-column: 1;
-            }
-        }
-
-        @media (max-width: 520px) {
-            .cta-row {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .cta-row .btn {
-                width: 100%;
-            }
-
-            .trust-strip {
-                gap: 8px 16px;
-                font-size: 0.82rem;
-            }
-
-            .pricing-card {
-                padding: 26px 20px;
-            }
-
-            .footer-inner {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .footer-links {
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 390px) {
-            .container {
-                padding-inline: 12px;
-            }
-
-            .nav {
-                gap: 6px;
-            }
-
-            .nav-links {
-                width: 100%;
-                gap: 7px 10px;
-                font-size: 0.78rem;
-                line-height: 1.25;
-            }
-
-            .nav-links a {
-                padding-block: 3px;
-            }
-
-            .cta-row .btn,
-            .buy-btn {
-                padding-inline: 14px;
-            }
-
-            .view-tabs {
-                width: 100%;
-                justify-content: flex-start;
-            }
-
-            .lightbox {
-                padding-inline: 54px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HelmDeck — Local-First PC Command Deck | Coming Soon to Steam</title>
+  <meta name="description"
+    content="Turn your phone, tablet, or second screen into a 100% local PC command deck. Live hardware telemetry, custom app launchers, instant media &amp; audio control, and LAN Drop file sharing. Coming soon to Steam." />
+  <meta name="theme-color" content="#111318" />
+
+  <!-- OpenGraph -->
+  <meta property="og:title" content="HelmDeck — Local-First PC Command Deck" />
+  <meta property="og:description"
+    content="Live hardware telemetry, custom app launchers, instant media &amp; audio control, and LAN file drop over your local Wi-Fi. One-time Steam purchase, zero cloud, zero subscription." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HelmDeck" />
+  <meta property="og:image" content="assets/helmdeck-desktop.png" />
+  <meta property="og:image:width" content="1440" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="HelmDeck Material 3 dark desktop command deck showing live telemetry, media controls, and custom launchers" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HelmDeck — Local-First PC Command Deck" />
+  <meta name="twitter:description"
+    content="Turn your phone, tablet, or second screen into a local PC command deck. Coming soon on Steam for Windows." />
+  <meta name="twitter:image" content="assets/helmdeck-desktop.png" />
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23191C22' stroke='%23A8C7FA' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23A8C7FA' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%236DD58C'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #111318;
+      --surface-low: #191C22;
+      --surface: #1E222A;
+      --surface-high: #252A34;
+      --primary: #A8C7FA;
+      --on-primary: #062E6F;
+      --primary-container: #004A77;
+      --on-primary-container: #C2E7FF;
+      --text: #E3E3E3;
+      --text-muted: #C4C7C5;
+      --text-dim: #8E918F;
+      --online: #6DD58C;
+      --hairline: 1px solid rgba(255, 255, 255, 0.08);
+      --hairline-strong: 1px solid rgba(168, 199, 250, 0.28);
+      --radius-card: 24px;
+      --radius-pill: 9999px;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --ease: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse 70% 42% at 50% -6%, rgba(168, 199, 250, 0.12) 0%, transparent 65%),
+        radial-gradient(circle at 85% 18%, rgba(0, 74, 119, 0.16) 0%, transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    code, .mono {
+      font-family: var(--font-mono);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Glassmorphic Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(17, 19, 24, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: var(--hairline);
+    }
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: var(--hairline);
+      display: grid;
+      place-items: center;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a.nav-text {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.18s var(--ease);
+    }
+    .nav-links a.nav-text:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* M3 Pill Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 13px 24px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.16s var(--ease), background-color 0.18s var(--ease), box-shadow 0.18s var(--ease), filter 0.18s var(--ease);
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn:active { transform: translateY(0) scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 8px 24px rgba(168, 199, 250, 0.2);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 10px 30px rgba(168, 199, 250, 0.28);
+    }
+    .btn-tonal {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-tonal:hover { filter: brightness(1.1); }
+    .btn-sm {
+      padding: 9px 18px;
+      font-size: 0.86rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-low);
+      border: var(--hairline);
+      color: var(--on-primary-container);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--online);
+    }
+    h1 {
+      font-size: clamp(2.15rem, 5vw, 3.65rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      max-width: 880px;
+      margin: 0 auto 20px;
+      color: var(--text);
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 32px;
+      line-height: 1.65;
+    }
+    .cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cta-meta {
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    /* Hero Visual Showcase */
+    .hero-visual {
+      position: relative;
+      max-width: 1080px;
+      margin: 52px auto 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 24px;
+    }
+    .hero-desktop {
+      flex: 1 1 78%;
+      min-width: 0;
+      background: var(--surface-low);
+      border: var(--hairline);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.55);
+      cursor: zoom-in;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .hero-desktop:hover {
+      border-color: rgba(168, 199, 250, 0.35);
+      transform: translateY(-2px);
+    }
+    .browser-bar {
+      height: 32px;
+      background: var(--surface);
+      border-bottom: var(--hairline);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 14px;
+    }
+    .win-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .win-dot.r { background: #ef4444; opacity: 0.8; }
+    .win-dot.y { background: #f59e0b; opacity: 0.8; }
+    .win-dot.g { background: #22c55e; opacity: 0.8; }
+    .win-url {
+      margin-left: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .hero-desktop img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .hero-phone {
+      flex: 0 0 21%;
+      max-width: 224px;
+      min-width: 165px;
+      background: #0d0f13;
+      border: 3px solid rgba(255, 255, 255, 0.12);
+      border-radius: 28px;
+      padding: 8px 6px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+      cursor: zoom-in;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .hero-phone:hover {
+      border-color: rgba(168, 199, 250, 0.4);
+      transform: translateY(-3px);
+    }
+    .phone-pill {
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      margin: 0 auto 7px;
+    }
+    .hero-phone img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 40px auto 0;
+    }
+    .trust-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-low);
+      border: var(--hairline);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .trust-chip svg {
+      width: 16px;
+      height: 16px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    section {
+      padding: 84px 0 0;
+      scroll-margin-top: 84px;
+    }
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+    .section-kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* Bento Feature Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .bento-card {
+      background: var(--surface-low);
+      border: var(--hairline);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+    .bento-card:hover {
+      background: var(--surface);
+      border-color: rgba(168, 199, 250, 0.22);
+      transform: translateY(-2px);
+    }
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: grid;
+      place-items: center;
+    }
+    .card-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+    .bento-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .bento-card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+    .optional-tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-high);
+      color: var(--text-dim);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    /* Tabbed Screenshot Gallery */
+    .gallery-tabs-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .gallery-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-low);
+      border: var(--hairline);
+    }
+    .gallery-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 20px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+    .gallery-tab:hover { color: var(--text); }
+    .gallery-tab.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .shot-card {
+      background: var(--surface-low);
+      border: var(--hairline);
+      border-radius: var(--radius-card);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: zoom-in;
+      transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+    .shot-card.hidden {
+      display: none !important;
+    }
+    .shot-card:hover {
+      background: var(--surface);
+      border-color: rgba(168, 199, 250, 0.28);
+      transform: translateY(-2px);
+    }
+    .shot-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0e1015;
+      border: var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .shot-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* Mobile screenshots use contain inside clean dark phone-aspect container — zero cropping */
+    .shot-card[data-kind="mobile"] .shot-media {
+      aspect-ratio: 9 / 16;
+      max-height: 360px;
+      padding: 10px;
+      background: radial-gradient(circle at 50% 0%, #1c222d 0%, #0d0f14 70%);
+    }
+    .shot-card[data-kind="mobile"] .shot-media img {
+      object-fit: contain;
+      border-radius: 12px;
+    }
+    .shot-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px 2px;
+    }
+    .shot-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .shot-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-high);
+      color: var(--text-dim);
+    }
+
+    /* Comparison Table */
+    .compare-wrap {
+      background: var(--surface-low);
+      border: var(--hairline);
+      border-radius: var(--radius-card);
+      overflow-x: auto;
+    }
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      text-align: left;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 16px 20px;
+      border-bottom: var(--hairline);
+      font-size: 0.92rem;
+    }
+    .compare-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .compare-table th {
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface);
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+    }
+    .compare-table th.hl,
+    .compare-table td.hl {
+      background: rgba(0, 74, 119, 0.24);
+      color: var(--text);
+    }
+    .compare-table th.hl {
+      color: var(--on-primary-container);
+    }
+    .compare-table td.metric {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .compare-table td {
+      color: var(--text-muted);
+    }
+    .ok {
+      color: var(--online);
+      font-weight: 700;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    details.faq-item {
+      background: var(--surface-low);
+      border: var(--hairline);
+      border-radius: 20px;
+      transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    details.faq-item[open] {
+      background: var(--surface);
+      border-color: rgba(168, 199, 250, 0.24);
+    }
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 24px;
+      font-weight: 650;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--text);
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    .faq-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--text-dim);
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease), color 0.2s var(--ease);
+    }
+    details.faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+    .faq-answer {
+      padding: 0 24px 20px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    /* Final CTA Banner */
+    .final-cta {
+      margin-top: 88px;
+      background: linear-gradient(135deg, rgba(0, 74, 119, 0.45) 0%, var(--surface) 60%, var(--surface-low) 100%);
+      border: var(--hairline-strong);
+      border-radius: 28px;
+      padding: 52px 32px;
+      text-align: center;
+    }
+    .final-cta h2 {
+      margin-bottom: 12px;
+    }
+    .final-cta p {
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto 28px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      border-top: var(--hairline);
+      padding: 32px 0 40px;
+      color: var(--text-dim);
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    /* Interactive Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(10, 12, 16, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lb-top {
+      position: fixed;
+      top: 16px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .lb-counter {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: var(--hairline);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      pointer-events: auto;
+    }
+    .lb-close,
+    .lb-nav {
+      border: var(--hairline);
+      background: var(--surface);
+      color: var(--text);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: background-color 0.16s var(--ease), transform 0.16s var(--ease);
+    }
+    .lb-close:hover, .lb-nav:hover {
+      background: var(--surface-high);
+      transform: scale(1.06);
+    }
+    .lb-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 1320px;
+      max-height: 80vh;
+    }
+    .lb-stage img {
+      max-width: min(82vw, 1180px);
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 16px;
+      border: var(--hairline);
+      background: #0d0f14;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
+    }
+    .lb-caption {
+      margin-top: 16px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .bento-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 780px) {
+      .hero-visual {
+        flex-direction: column;
+        align-items: center;
+      }
+      .hero-desktop { width: 100%; }
+      .hero-phone {
+        width: 220px;
+        max-width: 72vw;
+      }
+      .nav-links a.nav-text {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .hero { padding: 48px 0 32px; }
+      section { padding: 60px 0 0; }
+      .bento-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .cta-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .cta-row .btn { width: 100%; }
+      .final-cta { padding: 36px 20px; }
+      .lb-nav {
+        position: fixed;
+        bottom: 20px;
+      }
+      .lb-prev { left: 20px; }
+      .lb-next { right: 20px; }
+      .lb-stage img { max-width: 94vw; max-height: 70vh; }
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-links { justify-content: center; }
+    }
+  </style>
 </head>
 
 <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-
-    <header>
-        <div class="container nav">
-            <a class="brand" href="index.html" aria-label="HelmDeck home">
-                <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
-                    <rect width="32" height="32" rx="8" fill="#1B1E24" stroke="#A8C7FA" stroke-width="2" />
-                    <rect x="7" y="7" width="8" height="8" rx="2" fill="#A8C7FA" />
-                    <rect x="17" y="7" width="8" height="8" rx="2" fill="#34d399" />
-                    <rect x="7" y="17" width="18" height="8" rx="2" fill="#252A33" stroke="#A8C7FA" stroke-width="1.5" />
-                </svg>
-                <span>HelmDeck</span>
-            </a>
-            <nav class="nav-links" aria-label="Main navigation">
-                <a href="#features">Features</a>
-                <a href="#more-views">Views</a>
-                <a href="#pricing">Pricing</a>
-                <a href="#faq">FAQ</a>
-                <a class="nav-cta" href="#pricing">Buy &mdash; $24.99</a>
-            </nav>
-        </div>
-    </header>
-
-    <main id="main-content">
-        <section class="hero" aria-labelledby="hero-heading">
-            <div class="container">
-                <span class="badge"><span class="badge-dot" aria-hidden="true"></span>v1.0 for Windows &bull; Local-First Desktop App</span>
-                <h1 id="hero-heading">Your PC, TV, and desk controls in one local command deck.</h1>
-                <p class="subtitle">
-                    HelmDeck runs directly on your Windows PC and turns any browser or phone on your local Wi-Fi into a
-                    fast, zero-cloud control panel for live hardware telemetry, audio switching, app launching, and
-                    smart TV controls.
-                </p>
-                <div class="cta-row">
-                    <a class="btn btn-primary" href="#pricing">Get HelmDeck v1.0 &mdash; $24.99</a>
-                    <a class="btn btn-secondary" href="#features">Explore Features</a>
-                </div>
-                <div class="trust-strip" aria-label="Product highlights">
-                    <span><span class="check" aria-hidden="true">✓</span> $24.99 one-time license</span>
-                    <span><span class="check" aria-hidden="true">✓</span> Windows 10/11 (64-bit)</span>
-                    <span><span class="check" aria-hidden="true">✓</span> Zero cloud relay</span>
-                    <span><span class="check" aria-hidden="true">✓</span> 3-day refund policy</span>
-                </div>
-
-                <div class="hero-showcase" aria-label="HelmDeck desktop and mobile screenshots">
-                    <div class="desktop-frame">
-                        <div class="desktop-frame-bar" aria-hidden="true">
-                            <span class="frame-dot red"></span>
-                            <span class="frame-dot amber"></span>
-                            <span class="frame-dot green"></span>
-                            <span class="frame-url">http://127.0.0.1:8000 — HelmDeck Local Dashboard</span>
-                        </div>
-                        <div class="image-shell desktop-image-shell">
-                            <img src="assets/helmdeck-desktop.png" width="1440" height="900" decoding="async"
-                                data-lightbox-index="10" tabindex="0" role="button"
-                                alt="HelmDeck desktop landscape dashboard showing live CPU/GPU telemetry, Now Playing media controls, LG TV integration, WiZ Lights glow card, AirDrop, and latest notes" />
-                        </div>
-                    </div>
-                    <div class="phone-frame">
-                        <div class="phone-notch" aria-hidden="true"></div>
-                        <div class="image-shell phone-image-shell">
-                            <img src="assets/helmdeck-mobile.png" width="390" height="844" decoding="async"
-                                data-lightbox-index="11" tabindex="0" role="button"
-                                alt="HelmDeck mobile vertical dashboard on a phone viewport with quick-action chips, Now Playing, game launch tiles, and bottom navigation" />
-                        </div>
-                    </div>
-                </div>
-                <p class="mockup-caption">Real HelmDeck v1.0 desktop and mobile dashboard screenshots running locally on <code>localhost</code>.</p>
-            </div>
-        </section>
-
-        <section id="features" aria-labelledby="features-heading">
-            <div class="container">
-                <h2 class="section-title" id="features-heading">Built for speed, privacy, and local control</h2>
-                <p class="section-sub">No cloud relay required. Everything runs locally on your machine with
-                    token-authenticated LAN pairing.</p>
-                <div class="grid-3">
-                    <article class="card card-feature-wide card-feature-accent">
-                        <div class="card-icon" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-                            </svg>
-                        </div>
-                        <h3>Live System Telemetry</h3>
-                        <p>Monitor CPU, GPU, memory, and disk status in real time with optional HWiNFO sensor
-                            integration and lightweight history charts.</p>
-                    </article>
-                    <article class="card">
-                        <div class="card-icon" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                            </svg>
-                        </div>
-                        <h3>Instant Audio &amp; App Tiles</h3>
-                        <p>Switch Windows audio output devices with one tap and launch your favorite games, utilities,
-                            or desktop tools from customizable tiles.</p>
-                    </article>
-                    <article class="card card-feature-medium card-feature-accent">
-                        <div class="card-icon" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="2" y="7" width="20" height="15" rx="2" ry="2" />
-                                <polyline points="17 2 12 7 7 2" />
-                            </svg>
-                        </div>
-                        <h3>Smart TV &amp; LAN Pairing</h3>
-                        <p>Control supported LG webOS TVs on your local network and pair your phone securely over Wi-Fi
-                            using QR codes and session tokens.</p>
-                    </article>
-                    <article class="card card-feature-medium">
-                        <div class="card-icon" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                            </svg>
-                        </div>
-                        <h3>Zero-Friction Localhost</h3>
-                        <p>Single-binary Windows executable (<code>HelmDeck.exe</code>) that opens straight to your
-                            local dashboard while keeping LAN access locked down.</p>
-                    </article>
-                    <article class="card">
-                        <div class="card-icon" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                                <polyline points="14 2 14 8 20 8" />
-                                <line x1="16" y1="13" x2="8" y2="13" />
-                                <line x1="16" y1="17" x2="8" y2="17" />
-                            </svg>
-                        </div>
-                        <h3>Notes &amp; Quick Files</h3>
-                        <p>Keep scratchpad notes and browse recent Downloads directly from the deck without installing
-                            bloated browser extensions.</p>
-                    </article>
-                    <article class="card">
-                        <div class="card-icon" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-                                <line x1="8" y1="21" x2="16" y2="21" />
-                                <line x1="12" y1="17" x2="12" y2="21" />
-                            </svg>
-                        </div>
-                        <h3>Cross-Platform Roadmap</h3>
-                        <p>Windows v1.0 ships first. Native macOS and Linux host adapters are planned as follow-up
-                            releases.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="more-views" aria-labelledby="more-views-heading">
-            <div class="container">
-                <h2 class="section-title" id="more-views-heading">More Views</h2>
-                <p class="section-sub">Browse desktop and mobile views of the HelmDeck dashboard.</p>
-                <div class="view-gallery">
-                    <div class="showcase-controls">
-                        <div class="view-tabs" role="tablist" aria-label="Dashboard view">
-                            <button type="button" role="tab" data-view-tab="lights" aria-selected="true">Lights</button>
-                            <button type="button" role="tab" data-view-tab="pc" aria-selected="false">PC</button>
-                            <button type="button" role="tab" data-view-tab="system" aria-selected="false">System</button>
-                            <button type="button" role="tab" data-view-tab="system-tactical" aria-selected="false">Tactical System</button>
-                            <button type="button" role="tab" data-view-tab="tv" aria-selected="false">TV</button>
-                        </div>
-                        <div class="mode-toggle" role="group" aria-label="Screenshot device mode">
-                            <button type="button" data-gallery-view="desktop" aria-pressed="true">Desktop</button>
-                            <button type="button" data-gallery-view="mobile" aria-pressed="false">Mobile</button>
-                        </div>
-                    </div>
-                    <figure class="showcase-stage" data-mode="desktop">
-                        <div class="showcase-frame image-shell">
-                            <img id="showcase-preview" class="showcase-preview"
-                                src="assets/helmdeck-lights-desktop.png" decoding="async"
-                                tabindex="0" role="button"
-                                alt="HelmDeck lights desktop view" />
-                        </div>
-                        <figcaption id="showcase-caption" class="showcase-caption"
-                            aria-live="polite">Controls local lights and ambient scenes from the desktop deck.</figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <section id="pricing" aria-labelledby="pricing-heading">
-            <div class="container">
-                <h2 class="section-title" id="pricing-heading">Simple one-time pricing</h2>
-                <p class="section-sub">Pay once, run locally on your own hardware. No recurring subscription fees.</p>
-                <div class="pricing-card">
-                    <span class="pricing-eyebrow">Personal License</span>
-                    <h3>HelmDeck v1.0 for Windows</h3>
-                    <div class="price">$24.99<span class="price-currency">USD</span></div>
-                    <div class="price-note">One-time purchase &bull; Digital download (<code>HelmDeck.exe</code>) + license key via email</div>
-                    <ul class="feature-list">
-                        <li>Standalone Windows 10/11 (64-bit) executable</li>
-                        <li>Local dashboard &amp; token-secured LAN phone pairing</li>
-                        <li>Live system telemetry &amp; audio device switcher</li>
-                        <li>LG webOS TV integration &amp; customizable launch tiles</li>
-                        <li>Minor v1.x updates included</li>
-                        <li>3-day refund policy (<a href="refund.html">read details</a>)</li>
-                    </ul>
-                    <!-- TODO: Replace with live checkout partner URL -->
-                    <a id="buy" class="btn btn-primary buy-btn"
-                        href="mailto:support@helmdeck.app?subject=HelmDeck%20v1.0%20License">Get HelmDeck v1.0 &mdash; $24.99</a>
-                    <p class="delivery-note">Instant digital delivery via our checkout partner. Covered by our
-                        <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="faq" aria-labelledby="faq-heading">
-            <div class="container">
-                <h2 class="section-title" id="faq-heading">Frequently Asked Questions</h2>
-                <p class="section-sub">Clear answers on privacy, licensing, digital delivery, and support.</p>
-                <div class="faq-list">
-                    <details class="faq-item" open>
-                        <summary>Does HelmDeck send my PC data to a cloud server?</summary>
-                        <p class="faq-answer">No. HelmDeck runs as a local server on your Windows machine. Telemetry, notes, tiles, and device
-                            controls stay on your local network.</p>
-                    </details>
-                    <details class="faq-item">
-                        <summary>How is my license delivered?</summary>
-                        <p class="faq-answer">Immediately after completing your $24.99 one-time checkout through our checkout partner, you receive
-                            your <code>HelmDeck.exe</code> download link and license key via email.</p>
-                    </details>
-                    <details class="faq-item">
-                        <summary>What platforms are supported?</summary>
-                        <p class="faq-answer">v1.0 supports Windows 10 and Windows 11 (64-bit). macOS and Linux builds are on the Phase 2
-                            roadmap.</p>
-                    </details>
-                    <details class="faq-item">
-                        <summary>How do I get support or request a refund?</summary>
-                        <p class="faq-answer">Email <a href="mailto:support@helmdeck.app">support@helmdeck.app</a> with your order email or
-                            checkout partner receipt ID. Eligible purchases are covered by our 3-day (3 calendar days) <a
-                                href="refund.html">Refund Policy</a>.</p>
-                    </details>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container footer-inner">
-            <div>&copy; 2026 HelmDeck. Operated by Kushagra Mishra. Contact: <a
-                    href="mailto:support@helmdeck.app">support@helmdeck.app</a></div>
-            <div class="footer-links">
-                <a href="privacy.html">Privacy Policy</a>
-                <a href="refund.html">Refund Policy</a>
-                <a href="terms.html">Terms of Service</a>
-                <a href="mailto:support@helmdeck.app">Support</a>
-            </div>
-        </div>
-    </footer>
-    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot inspection" aria-hidden="true">
-        <button class="lightbox-close" type="button" aria-label="Close screenshot">&times;</button>
-        <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous screenshot">&larr;</button>
-        <img class="lightbox-image" src="" alt="" decoding="async" />
-        <button class="lightbox-nav lightbox-next" type="button" aria-label="Next screenshot">&rarr;</button>
-        <div class="lightbox-caption" aria-live="polite"></div>
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="HelmDeck Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="8" stroke="#A8C7FA" stroke-width="2.2" />
+            <circle cx="12" cy="12" r="3" fill="#6DD58C" />
+          </svg>
+        </span>
+        <span>HelmDeck</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-text" href="#features">Features</a>
+        <a class="nav-text" href="#gallery">Gallery</a>
+        <a class="nav-text" href="#compare">Compare</a>
+        <a class="nav-text" href="#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm steam-cta" href="#wishlist">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2a10 10 0 0 0-9.95 9.04l5.36 2.21a2.84 2.84 0 0 1 1.6-.49l.25-.01 2.4-3.48v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.42 2.45v.21a2.85 2.85 0 0 1-5.64.57l-3.83-1.58A10 10 0 1 0 12 2Zm-3.6 15.86a2.14 2.14 0 0 0 3.74-.82 2.14 2.14 0 0 0-1.2-2.55l-.02-.01 1.32.54a1.57 1.57 0 0 1-1.18 2.91l-1.3-.54c.03.18.08.35.16.51l-1.52-.04Zm7.04-5.73a2.52 2.52 0 1 0 0-5.04 2.52 2.52 0 0 0 0 5.04Zm0-4.4a1.88 1.88 0 1 1 0 3.76 1.88 1.88 0 0 1 0-3.76Z"/>
+          </svg>
+          Wishlist on Steam
+        </a>
+      </nav>
     </div>
-    <script>
-        const galleryButtons = document.querySelectorAll("[data-gallery-view]");
-        const viewTabs = document.querySelectorAll("[data-view-tab]");
-        const showcaseStage = document.querySelector(".showcase-stage");
-        const showcasePreview = document.querySelector("#showcase-preview");
-        const showcaseFrame = document.querySelector(".showcase-frame");
-        const showcaseCaption = document.querySelector("#showcase-caption");
-        const lightbox = document.querySelector(".lightbox");
-        const lightboxImage = document.querySelector(".lightbox-image");
-        const lightboxCaption = document.querySelector(".lightbox-caption");
-        const lightboxClose = document.querySelector(".lightbox-close");
-        const lightboxPrev = document.querySelector(".lightbox-prev");
-        const lightboxNext = document.querySelector(".lightbox-next");
+  </header>
 
-        const showcaseItems = [
-            { key: "lights", label: "Lights", desktop: "assets/helmdeck-lights-desktop.png", mobile: "assets/helmdeck-lights-mobile.png", caption: "Controls local lights and ambient scenes from the desktop deck." },
-            { key: "pc", label: "PC", desktop: "assets/helmdeck-pc-desktop.png", mobile: "assets/helmdeck-pc-mobile.png", caption: "Launches PC tools and shortcuts while keeping hardware controls close." },
-            { key: "system", label: "System", desktop: "assets/helmdeck-system-desktop.png", mobile: "assets/helmdeck-system-mobile.png", caption: "Shows live system telemetry and performance status at a glance." },
-            { key: "system-tactical", label: "Tactical System", desktop: "assets/helmdeck-system-tactical-desktop.png", mobile: "assets/helmdeck-system-tactical-mobile.png", caption: "Combines system telemetry and control tiles in a tactical layout." },
-            { key: "tv", label: "TV", desktop: "assets/helmdeck-tv-desktop.png", mobile: "assets/helmdeck-tv-mobile.png", caption: "Controls supported TVs and media playback over the local network." }
-        ];
-        const lightboxItems = showcaseItems.flatMap(function (item) {
-            return [
-                { src: item.desktop, label: item.label + " — Desktop" },
-                { src: item.mobile, label: item.label + " — Mobile" }
-            ];
-        });
-        let activeView = "lights";
-        let activeDevice = "desktop";
-        let lightboxIndex = 0;
-        let lightboxReturnTarget = null;
+  <main id="top">
+    <!-- 1. Hero Section -->
+    <section class="hero" style="padding-top:68px">
+      <div class="container">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Local-First PC Command Deck &bull; Coming Soon to Steam
+        </span>
+        <h1>Turn Your Phone, Tablet, or Second Screen Into a Local PC Command Deck.</h1>
+        <p class="hero-sub">
+          Live hardware telemetry, custom app launchers, instant media &amp; audio control, and LAN file drop—running
+          100% locally over your Wi-Fi or Tailscale with zero cloud and zero subscription.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary steam-cta" href="#wishlist">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a10 10 0 0 0-9.95 9.04l5.36 2.21a2.84 2.84 0 0 1 1.6-.49l.25-.01 2.4-3.48v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.42 2.45v.21a2.85 2.85 0 0 1-5.64.57l-3.83-1.58A10 10 0 1 0 12 2Zm-3.6 15.86a2.14 2.14 0 0 0 3.74-.82 2.14 2.14 0 0 0-1.2-2.55l-.02-.01 1.32.54a1.57 1.57 0 0 1-1.18 2.91l-1.3-.54c.03.18.08.35.16.51l-1.52-.04Zm7.04-5.73a2.52 2.52 0 1 0 0-5.04 2.52 2.52 0 0 0 0 5.04Zm0-4.4a1.88 1.88 0 1 1 0 3.76 1.88 1.88 0 0 1 0-3.76Z"/>
+            </svg>
+            Wishlist on Steam
+          </a>
+          <a class="btn btn-tonal" href="#gallery">Explore Screenshots</a>
+        </div>
+        <p class="cta-meta">Coming Soon on Windows &bull; One-time purchase &bull; No subscription</p>
 
-        showcaseItems.forEach(function (item) {
-            [item.desktop, item.mobile].forEach(function (src) {
-                const image = new Image();
-                image.decoding = "async";
-                image.src = src;
-            });
-        });
+        <!-- Hero Visual Showcase (Future demo video hook: replace <img> with <video autoplay muted loop playsinline poster="assets/helmdeck-desktop.png">) -->
+        <div class="hero-visual" aria-label="HelmDeck desktop and mobile screenshots">
+          <div class="hero-desktop" data-shot-index="0" role="button" tabindex="0" aria-label="Open desktop dashboard screenshot">
+            <div class="browser-bar" aria-hidden="true">
+              <span class="win-dot r"></span>
+              <span class="win-dot y"></span>
+              <span class="win-dot g"></span>
+              <span class="win-url">http://127.0.0.1:8000 &mdash; HelmDeck Local Host</span>
+            </div>
+            <img src="assets/helmdeck-desktop.png" width="1440" height="900"
+              alt="HelmDeck desktop command deck showing live telemetry, media controls, custom launchers, and LAN Drop" />
+          </div>
+          <div class="hero-phone" data-shot-index="1" role="button" tabindex="0" aria-label="Open mobile dashboard screenshot">
+            <div class="phone-pill" aria-hidden="true"></div>
+            <img src="assets/helmdeck-mobile.png" width="390" height="844"
+              alt="HelmDeck mobile companion dashboard in a vertical phone viewport" />
+          </div>
+        </div>
 
-        function updateShowcase() {
-            const item = showcaseItems.find(function (entry) { return entry.key === activeView; });
-            showcaseFrame.classList.remove("is-loaded");
-            showcaseStage.dataset.mode = activeDevice;
-            showcasePreview.src = "assets/helmdeck-" + activeView + "-" + activeDevice + ".png";
-            showcasePreview.alt = "HelmDeck " + item.label + " " + activeDevice + " view";
-            showcaseCaption.textContent = item.caption;
+        <!-- 2. Trust & Zero-BS Strip -->
+        <div class="trust-strip" aria-label="Product guarantees">
+          <span class="trust-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            100% Local LAN
+          </span>
+          <span class="trust-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            Zero Subscription
+          </span>
+          <span class="trust-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M14 20h7"/></svg>
+            Instant QR Pairing
+          </span>
+          <span class="trust-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            Silent System Tray App
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Bento Feature Grid -->
+    <section id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Features</span>
+          <h2 id="features-title">Everything your desk needs, running locally.</h2>
+          <p class="section-sub">Fast, private, and ready the moment you launch from Steam—no accounts, no cloud relay, no extra hardware required.</p>
+        </div>
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3>Live Tactical Telemetry</h3>
+            <p>Real-time CPU, GPU, RAM, storage, and fan readouts. Works out-of-the-box with built-in Windows telemetry plus optional HWiNFO deep sensors and history charts.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </div>
+            <h3>Instant Desk &amp; App Launchers</h3>
+            <p>One-tap custom tiles, Steam Big Picture, audio output switching, PC quick actions, trackpad control, and lock/sleep controls.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <h3>Phone &amp; Tablet Companion</h3>
+            <p>Zero app install required. Scan a QR code on your local Wi-Fi (or Tailscale) to open the responsive mobile deck in any browser.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <h3>LAN Drop</h3>
+            <p>Push files, screenshots, links, and quick notes straight between your phone and PC without cloud uploads or USB cables.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+            </div>
+            <span class="optional-tag">Optional &bull; BYOK / Local</span>
+            <h3>Optional AI Assistant</h3>
+            <p>Bring your own API key (Gemini, OpenAI, Groq, OpenRouter, Anthropic) or connect a local Ollama / LM Studio server—zero bundled keys, zero forced cloud.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="13" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+            </div>
+            <span class="optional-tag">Optional Desk Integrations</span>
+            <h3>Bonus Smart Desk Integrations</h3>
+            <p>Optional built-in support for LG webOS TVs (Magic Remote, volume, HDMI) and local smart lights—automatically hidden when unused.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Overhauled Tabbed Screenshot Gallery -->
+    <section id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Screenshots</span>
+          <h2 id="gallery-title">Every screen, built for desktop and phone.</h2>
+          <p class="section-sub">Click any screenshot to inspect it full-screen. Use arrow keys or Escape to navigate.</p>
+        </div>
+
+        <div class="gallery-tabs-wrap">
+          <div class="gallery-tabs" role="tablist" aria-label="Filter screenshots">
+            <button type="button" class="gallery-tab active" role="tab" aria-selected="true" data-filter="all">All Views (12)</button>
+            <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-filter="desktop">Desktop (6)</button>
+            <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-filter="mobile">Mobile (6)</button>
+          </div>
+        </div>
+
+        <div id="galleryGrid" class="gallery-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 5. Comparison Table -->
+    <section id="compare" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Why HelmDeck</span>
+          <h2 id="compare-title">Skip the $150 hardware and monthly fees.</h2>
+          <p class="section-sub">Use the phone, tablet, or second monitor you already own—without handing your PC over to a cloud relay.</p>
+        </div>
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th class="hl">HelmDeck (Steam)</th>
+                <th>Hardware Decks ($150+)</th>
+                <th>Cloud Remote Apps</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="metric">Price</td>
+                <td class="hl"><span class="ok">One-time Steam purchase</span></td>
+                <td>$150–$250 upfront</td>
+                <td>$4–$10/mo recurring</td>
+              </tr>
+              <tr>
+                <td class="metric">Hardware Needed</td>
+                <td class="hl"><span class="ok">None</span> (use any phone/browser)</td>
+                <td>Dedicated USB desk device</td>
+                <td>Phone + cloud account</td>
+              </tr>
+              <tr>
+                <td class="metric">Local Privacy</td>
+                <td class="hl"><span class="ok">100% Local LAN</span></td>
+                <td>Local USB</td>
+                <td>Routed through third-party cloud</td>
+              </tr>
+              <tr>
+                <td class="metric">Live Telemetry</td>
+                <td class="hl"><span class="ok">Built-in + HWiNFO graphs</span></td>
+                <td>Plugins required</td>
+                <td>Usually unavailable</td>
+              </tr>
+              <tr>
+                <td class="metric">Setup Time</td>
+                <td class="hl"><span class="ok">&lt; 60 seconds</span> (QR scan)</td>
+                <td>Drivers + cable + layout setup</td>
+                <td>Account signup + pairing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Steam-Ready FAQ Accordion -->
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">FAQ</span>
+          <h2 id="faq-title">Straight answers before you wishlist.</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              Does this require a subscription or cloud account?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">No. HelmDeck is a one-time Steam purchase and runs 100% locally on your Windows PC. No account, no cloud relay, and no monthly fee.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              Do I need to install an app on my phone?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">No. Scan the pairing QR code on your PC over local Wi-Fi and HelmDeck opens immediately in Safari, Chrome, or any modern mobile browser.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              Does it work without an LG TV, smart lights, or HWiNFO?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">Yes. Core Windows features—Live Telemetry, Audio Output Switcher, Custom App Launchers, LAN Drop, Notes, and QR Pairing—work out of the box. Unused optional integrations auto-hide, and telemetry falls back cleanly to built-in Windows sensors when HWiNFO isn't running.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              How does the AI feature work?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">The AI assistant is 100% optional. Bring your own API key (Gemini, OpenAI, Groq, OpenRouter, Anthropic) or connect a local Ollama / LM Studio server. No keys are bundled, and the entire core command deck works offline without AI.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              Does it stay running in the background?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">Yes. HelmDeck launches silently into the Windows System Tray with zero black console window, includes a one-click &ldquo;Start with Windows&rdquo; toggle, and gives you quick tray actions to open the dashboard, pair a phone, or copy your LAN URL.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Final CTA Banner -->
+    <section id="wishlist" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="final-cta">
+          <h2 id="cta-title">Ready to upgrade your desk?</h2>
+          <p>Wishlist HelmDeck on Steam to get notified on launch day—one-time purchase, zero cloud, built for Windows 10/11.</p>
+          <a class="btn btn-primary steam-cta" href="#wishlist">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a10 10 0 0 0-9.95 9.04l5.36 2.21a2.84 2.84 0 0 1 1.6-.49l.25-.01 2.4-3.48v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.42 2.45v.21a2.85 2.85 0 0 1-5.64.57l-3.83-1.58A10 10 0 1 0 12 2Zm-3.6 15.86a2.14 2.14 0 0 0 3.74-.82 2.14 2.14 0 0 0-1.2-2.55l-.02-.01 1.32.54a1.57 1.57 0 0 1-1.18 2.91l-1.3-.54c.03.18.08.35.16.51l-1.52-.04Zm7.04-5.73a2.52 2.52 0 1 0 0-5.04 2.52 2.52 0 0 0 0 5.04Zm0-4.4a1.88 1.88 0 1 1 0 3.76 1.88 1.88 0 0 1 0-3.76Z"/>
+            </svg>
+            Wishlist on Steam
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 HelmDeck &bull; 100% local software &mdash; no telemetry collected.</div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="mailto:support@helmdeck.app">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Interactive Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="lb-top">
+      <span id="lbCounter" class="lb-counter">1 / 12</span>
+      <button id="lbClose" type="button" class="lb-close" aria-label="Close preview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="lb-stage">
+      <button id="lbPrev" type="button" class="lb-nav lb-prev" aria-label="Previous screenshot">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <img id="lbImg" src="" alt="" />
+      <button id="lbNext" type="button" class="lb-nav lb-next" aria-label="Next screenshot">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+    <div id="lbCaption" class="lb-caption"></div>
+  </div>
+
+  <script>
+    // Single centralized Steam Store URL — swap once your AppID is live
+    const STEAM_STORE_URL = 'https://store.steampowered.com/'; // TODO: Replace with Steam AppID URL
+
+    document.querySelectorAll('.steam-cta').forEach((el) => {
+      el.setAttribute('href', STEAM_STORE_URL);
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener noreferrer');
+    });
+
+    const SHOTS = [
+      { src: 'assets/helmdeck-desktop.png', w: 1440, h: 900, kind: 'desktop', title: 'Command Deck', caption: 'Command Deck — Desktop (1440×900)' },
+      { src: 'assets/helmdeck-mobile.png', w: 390, h: 844, kind: 'mobile', title: 'Command Deck', caption: 'Command Deck — Mobile (390×844)' },
+      { src: 'assets/helmdeck-system-tactical-desktop.png', w: 1440, h: 900, kind: 'desktop', title: 'Tactical Telemetry + Graph', caption: 'System Tactical View with Live GPU Temp Graph — Desktop' },
+      { src: 'assets/helmdeck-system-tactical-mobile.png', w: 390, h: 844, kind: 'mobile', title: 'Tactical Telemetry + Graph', caption: 'System Tactical View with Live GPU Temp Graph — Mobile' },
+      { src: 'assets/helmdeck-system-desktop.png', w: 1440, h: 900, kind: 'desktop', title: 'System Cards', caption: 'System Hardware Cards — Desktop' },
+      { src: 'assets/helmdeck-system-mobile.png', w: 390, h: 844, kind: 'mobile', title: 'System Cards', caption: 'System Hardware Cards — Mobile' },
+      { src: 'assets/helmdeck-pc-desktop.png', w: 1440, h: 900, kind: 'desktop', title: 'PC Remote & Trackpad', caption: 'PC Remote, Trackpad & Keyboard — Desktop' },
+      { src: 'assets/helmdeck-pc-mobile.png', w: 390, h: 844, kind: 'mobile', title: 'PC Remote & Trackpad', caption: 'PC Remote, Trackpad & Keyboard — Mobile' },
+      { src: 'assets/helmdeck-tv-desktop.png', w: 1440, h: 900, kind: 'desktop', title: 'Smart TV (Optional)', caption: 'Optional LG webOS TV & Magic Remote — Desktop' },
+      { src: 'assets/helmdeck-tv-mobile.png', w: 390, h: 844, kind: 'mobile', title: 'Smart TV (Optional)', caption: 'Optional LG webOS TV & Magic Remote — Mobile' },
+      { src: 'assets/helmdeck-lights-desktop.png', w: 1440, h: 900, kind: 'desktop', title: 'Smart Lights (Optional)', caption: 'Optional Local Smart Lights & Scenes — Desktop' },
+      { src: 'assets/helmdeck-lights-mobile.png', w: 390, h: 844, kind: 'mobile', title: 'Smart Lights (Optional)', caption: 'Optional Local Smart Lights & Scenes — Mobile' },
+    ];
+
+    const grid = document.getElementById('galleryGrid');
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCounter = document.getElementById('lbCounter');
+    const lbCaption = document.getElementById('lbCaption');
+
+    let currentFilter = 'all';
+    let lbIndex = 0;
+
+    function getVisibleIndices() {
+      return SHOTS
+        .map((s, idx) => ({ s, idx }))
+        .filter(({ s }) => currentFilter === 'all' || s.kind === currentFilter)
+        .map(({ idx }) => idx);
+    }
+
+    function renderGallery() {
+      grid.innerHTML = SHOTS.map((s, idx) => `
+        <button type="button" class="shot-card" data-kind="${s.kind}" data-index="${idx}" aria-label="View ${s.caption}">
+          <div class="shot-media">
+            <img src="${s.src}" width="${s.w}" height="${s.h}" loading="lazy" decoding="async" alt="${s.caption}" />
+          </div>
+          <div class="shot-meta">
+            <span class="shot-title">${s.title}</span>
+            <span class="shot-badge">${s.kind === 'desktop' ? 'Desktop' : 'Mobile'}</span>
+          </div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.shot-card').forEach((card) => {
+        card.addEventListener('click', () => openLightbox(Number(card.dataset.index)));
+      });
+      applyFilter('all');
+    }
+
+    function applyFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.gallery-tab').forEach((tab) => {
+        const active = tab.dataset.filter === filter;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      grid.querySelectorAll('.shot-card').forEach((card) => {
+        const match = filter === 'all' || card.dataset.kind === filter;
+        card.classList.toggle('hidden', !match);
+      });
+    }
+
+    function openLightbox(shotIdx) {
+      lbIndex = shotIdx;
+      updateLightbox();
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('lbClose').focus();
+    }
+
+    function closeLightbox() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function stepLightbox(dir) {
+      const visible = getVisibleIndices();
+      const pos = visible.indexOf(lbIndex);
+      if (pos === -1) {
+        lbIndex = visible[0] || 0;
+      } else {
+        lbIndex = visible[(pos + dir + visible.length) % visible.length];
+      }
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      const visible = getVisibleIndices();
+      const pos = Math.max(0, visible.indexOf(lbIndex));
+      const shot = SHOTS[lbIndex] || SHOTS[0];
+      lbImg.src = shot.src;
+      lbImg.alt = shot.caption;
+      lbCaption.textContent = shot.caption;
+      lbCounter.textContent = `${pos + 1} / ${visible.length}`;
+    }
+
+    document.querySelectorAll('.gallery-tab').forEach((tab) => {
+      tab.addEventListener('click', () => applyFilter(tab.dataset.filter));
+    });
+
+    document.querySelectorAll('[data-shot-index]').forEach((el) => {
+      const open = () => openLightbox(Number(el.dataset.shotIndex));
+      el.addEventListener('click', open);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open();
         }
+      });
+    });
 
-        function markImageLoaded(image) {
-            const shell = image.closest(".image-shell");
-            if (shell) shell.classList.add("is-loaded");
-        }
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.getElementById('lbPrev').addEventListener('click', () => stepLightbox(-1));
+    document.getElementById('lbNext').addEventListener('click', () => stepLightbox(1));
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb) closeLightbox();
+    });
 
-        document.querySelectorAll("img[src^='assets/']").forEach(function (image) {
-            if (image.complete) markImageLoaded(image);
-            image.addEventListener("load", function () { markImageLoaded(image); });
-        });
+    document.addEventListener('keydown', (e) => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') stepLightbox(-1);
+      else if (e.key === 'ArrowRight') stepLightbox(1);
+    });
 
-        function showLightboxItem(index) {
-            lightboxIndex = (index + lightboxItems.length) % lightboxItems.length;
-            const item = lightboxItems[lightboxIndex];
-            lightboxImage.src = item.src;
-            lightboxImage.alt = item.label + " screenshot";
-            lightboxCaption.textContent = item.label + " (" + (lightboxIndex + 1) + "/" + lightboxItems.length + ")";
-        }
-
-        function openLightbox(index) {
-            lightboxReturnTarget = document.activeElement;
-            showLightboxItem(index);
-            lightbox.classList.add("is-open");
-            lightbox.setAttribute("aria-hidden", "false");
-            document.body.style.overflow = "hidden";
-            lightboxClose.focus();
-        }
-
-        function closeLightbox() {
-            lightbox.classList.remove("is-open");
-            lightbox.setAttribute("aria-hidden", "true");
-            document.body.style.overflow = "";
-            if (lightboxReturnTarget) lightboxReturnTarget.focus();
-        }
-
-        function activateShowcase() {
-            const item = showcaseItems.find(function (entry) { return entry.key === activeView; });
-            const itemIndex = showcaseItems.indexOf(item);
-            openLightbox(itemIndex * 2 + (activeDevice === "mobile" ? 1 : 0));
-        }
-
-        showcasePreview.addEventListener("click", activateShowcase);
-        showcasePreview.addEventListener("keydown", function (event) {
-            if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                activateShowcase();
-            }
-        });
-
-        lightboxClose.addEventListener("click", closeLightbox);
-        lightboxPrev.addEventListener("click", function () { showLightboxItem(lightboxIndex - 1); });
-        lightboxNext.addEventListener("click", function () { showLightboxItem(lightboxIndex + 1); });
-        lightbox.addEventListener("click", function (event) {
-            if (event.target === lightbox) closeLightbox();
-        });
-        document.addEventListener("keydown", function (event) {
-            if (!lightbox.classList.contains("is-open")) return;
-            if (event.key === "Escape") closeLightbox();
-            if (event.key === "ArrowLeft") showLightboxItem(lightboxIndex - 1);
-            if (event.key === "ArrowRight") showLightboxItem(lightboxIndex + 1);
-        });
-
-        viewTabs.forEach(function (button) {
-            button.addEventListener("click", function () {
-                activeView = button.dataset.viewTab;
-                viewTabs.forEach(function (item) {
-                    item.setAttribute("aria-selected", String(item === button));
-                });
-                updateShowcase();
-            });
-        });
-
-        galleryButtons.forEach(function (button) {
-            button.addEventListener("click", function () {
-                activeDevice = button.dataset.galleryView;
-                galleryButtons.forEach(function (item) {
-                    item.setAttribute("aria-pressed", String(item === button));
-                });
-                updateShowcase();
-            });
-        });
-
-        updateShowcase();
-    </script>
+    renderGallery();
+  </script>
 </body>
 
 </html>
